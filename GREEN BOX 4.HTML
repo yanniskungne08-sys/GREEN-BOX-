@@ -1,0 +1,4370 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Box | Nos 8 Gammes de Cartons &amp; Emballages Sur-Mesure</title>
+    <style>
+        /* =====================================================================
+           DESIGN TOKENS & PURE NATIVE CSS (100% AUTONOME / SANS CDN)
+           ===================================================================== */
+        :root {
+            --emerald-950: #022c22;
+            --emerald-900: #064e3b;
+            --emerald-800: #065f46;
+            --emerald-700: #047857;
+            --emerald-600: #059669;
+            --emerald-500: #10b981;
+            --emerald-400: #34d399;
+            --emerald-300: #6ee7b7;
+            --emerald-100: #d1fae5;
+            --emerald-50: #ecfdf5;
+
+            --kraft-950: #2d1d12;
+            --kraft-900: #563927;
+            --kraft-800: #68442c;
+            --kraft-700: #7f5332;
+            --kraft-600: #9c6b3d;
+            --kraft-400: #c49d6e;
+            --kraft-300: #d7be9b;
+            --kraft-200: #e8dbc5;
+            --kraft-100: #f5efe4;
+            --kraft-50: #fbf8f3;
+
+            --stone-900: #1c1917;
+            --stone-800: #292524;
+            --stone-700: #44403c;
+            --stone-600: #57534e;
+            --stone-500: #78716c;
+            --stone-400: #a8a29e;
+            --stone-300: #d6d3d1;
+            --stone-200: #e7e5e4;
+            --stone-100: #f5f5f4;
+            --stone-50: #fafaf9;
+
+            --whatsapp: #25d366;
+            --whatsapp-dark: #1ebe5d;
+            --momo: #ffcc00;
+            --om: #ff6600;
+            --warning: #d97706;
+            --danger: #dc2626;
+
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --radius-2xl: 24px;
+            --radius-full: 9999px;
+
+            --shadow-sm: 0 1px 3px rgba(28, 25, 23, 0.08);
+            --shadow-md: 0 6px 16px rgba(2, 44, 34, 0.08);
+            --shadow-lg: 0 16px 32px rgba(2, 44, 34, 0.16);
+            --container-max: 1280px;
+            --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--kraft-50);
+            color: var(--stone-800);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: transparent;
+        }
+
+        /* Tailles SVG strictes */
+        .icon-xs { width: 14px; height: 14px; flex-shrink: 0; display: inline-block; }
+        .icon-sm { width: 16px; height: 16px; flex-shrink: 0; display: inline-block; }
+        .icon-md { width: 20px; height: 20px; flex-shrink: 0; display: inline-block; }
+        .icon-lg { width: 24px; height: 24px; flex-shrink: 0; display: inline-block; }
+        .icon-xl { width: 32px; height: 32px; flex-shrink: 0; display: inline-block; }
+        .box-art { width: 152px; height: 132px; flex-shrink: 0; display: block; transition: transform 0.25s ease; }
+        .product-card:hover .box-art { transform: scale(1.06); }
+
+        .container {
+            width: 100%;
+            max-width: var(--container-max);
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 16px;
+            padding-right: 16px;
+        }
+
+        @media (min-width: 640px) {
+            .container {
+                padding-left: 24px;
+                padding-right: 24px;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* =====================================================================
+           HEADER & NAVIGATION
+           ===================================================================== */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background-color: rgba(255, 255, 255, 0.96);
+            border-bottom: 1px solid var(--kraft-200);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 70px;
+            padding-top: 10px;
+            padding-bottom: 10px;
+            gap: 12px;
+        }
+
+        .brand-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .brand-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-lg);
+            background: linear-gradient(135deg, var(--emerald-600), var(--emerald-800));
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(5, 150, 105, 0.25);
+            flex-shrink: 0;
+        }
+
+        .brand-title {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--emerald-950);
+            line-height: 1.1;
+            display: block;
+        }
+
+        @media (min-width: 640px) {
+            .brand-title {
+                font-size: 23px;
+            }
+        }
+
+        .brand-title span {
+            color: var(--emerald-600);
+        }
+
+        .brand-subtitle {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--kraft-700);
+            display: block;
+            margin-top: 2px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .wa-quick-btn {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            background-color: var(--emerald-50);
+            color: var(--emerald-800);
+            border: 1px solid var(--emerald-100);
+            font-size: 13px;
+            font-weight: 700;
+            transition: background-color 0.2s ease;
+        }
+
+        .wa-quick-btn:hover {
+            background-color: var(--emerald-100);
+        }
+
+        @media (min-width: 768px) {
+            .wa-quick-btn {
+                display: inline-flex;
+            }
+        }
+
+        .cart-open-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: var(--radius-md);
+            background-color: var(--emerald-600);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .cart-open-btn:hover {
+            background-color: var(--emerald-700);
+        }
+
+        .cart-open-btn:active {
+            transform: scale(0.97);
+        }
+
+        .cart-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 22px;
+            height: 22px;
+            padding: 0 6px;
+            border-radius: var(--radius-full);
+            background-color: #ffffff;
+            color: var(--emerald-700);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .cart-label-desktop {
+            display: none;
+        }
+
+        @media (min-width: 640px) {
+            .cart-label-desktop {
+                display: inline;
+            }
+        }
+
+        /* =====================================================================
+           HERO SECTION
+           ===================================================================== */
+        .hero-section {
+            background: linear-gradient(135deg, var(--emerald-950) 0%, var(--emerald-900) 55%, var(--emerald-800) 100%);
+            color: #ffffff;
+            padding-top: 40px;
+            padding-bottom: 44px;
+        }
+
+        @media (min-width: 640px) {
+            .hero-section {
+                padding-top: 56px;
+                padding-bottom: 56px;
+            }
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 28px;
+            align-items: center;
+        }
+
+        @media (min-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1.35fr 0.9fr;
+                gap: 40px;
+            }
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            background-color: rgba(6, 78, 59, 0.85);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            color: var(--emerald-100);
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .hero-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: var(--radius-full);
+            background-color: var(--emerald-400);
+        }
+
+        .hero-title {
+            font-size: 30px;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.025em;
+            margin-bottom: 14px;
+        }
+
+        @media (min-width: 640px) {
+            .hero-title {
+                font-size: 40px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .hero-title {
+                font-size: 46px;
+            }
+        }
+
+        .hero-title .accent-kraft {
+            color: var(--kraft-300);
+        }
+
+        .hero-title .accent-green {
+            color: var(--emerald-300);
+        }
+
+        .hero-desc {
+            font-size: 15px;
+            color: var(--emerald-100);
+            max-width: 640px;
+            margin-bottom: 24px;
+        }
+
+        @media (min-width: 640px) {
+            .hero-desc {
+                font-size: 17px;
+            }
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn-primary-light {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 22px;
+            border-radius: var(--radius-lg);
+            background-color: var(--emerald-500);
+            color: var(--emerald-950);
+            font-size: 14px;
+            font-weight: 800;
+            box-shadow: 0 8px 20px rgba(2, 44, 34, 0.3);
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-primary-light:hover {
+            background-color: var(--emerald-400);
+        }
+
+        .btn-secondary-glass {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 20px;
+            border-radius: var(--radius-lg);
+            background-color: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            font-size: 14px;
+            font-weight: 700;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-secondary-glass:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .hero-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: var(--radius-2xl);
+            padding: 22px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .hero-card-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--kraft-200);
+            margin-bottom: 14px;
+        }
+
+        .steps-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-size: 14px;
+            color: var(--emerald-50);
+        }
+
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .step-num {
+            width: 22px;
+            height: 22px;
+            border-radius: var(--radius-full);
+            background-color: var(--emerald-400);
+            color: var(--emerald-950);
+            font-size: 12px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .step-num.kraft-badge {
+            background-color: var(--kraft-300);
+            color: var(--kraft-950);
+        }
+
+        /* =====================================================================
+           CATALOGUE, FILTERS & PRODUCT CARDS (8 GAMMES)
+           ===================================================================== */
+        .main-content {
+            flex: 1;
+            padding-top: 36px;
+            padding-bottom: 48px;
+        }
+
+        .catalog-header {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        @media (min-width: 768px) {
+            .catalog-header {
+                flex-direction: row;
+                align-items: flex-end;
+                justify-content: space-between;
+            }
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--stone-900);
+            letter-spacing: -0.02em;
+        }
+
+        @media (min-width: 640px) {
+            .section-title {
+                font-size: 30px;
+            }
+        }
+
+        .section-subtitle {
+            font-size: 14px;
+            color: var(--stone-600);
+            margin-top: 4px;
+        }
+
+        .search-box {
+            position: relative;
+            width: 100%;
+        }
+
+        @media (min-width: 768px) {
+            .search-box {
+                width: 310px;
+            }
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--stone-400);
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 10px 14px 10px 38px;
+            border-radius: var(--radius-md);
+            background-color: #ffffff;
+            border: 1px solid var(--kraft-200);
+            font-size: 14px;
+            color: var(--stone-800);
+            box-shadow: var(--shadow-sm);
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .search-input:focus {
+            border-color: var(--emerald-600);
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
+        }
+
+        .category-tabs {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 24px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .cat-tab {
+            flex-shrink: 0;
+            padding: 9px 16px;
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            font-weight: 700;
+            background-color: #ffffff;
+            color: var(--stone-700);
+            border: 1px solid var(--kraft-200);
+            transition: all 0.2s ease;
+        }
+
+        .cat-tab:hover {
+            background-color: var(--kraft-100);
+        }
+
+        .cat-tab.active {
+            background-color: var(--emerald-700);
+            color: #ffffff;
+            border-color: var(--emerald-700);
+            box-shadow: 0 4px 10px rgba(4, 120, 87, 0.2);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 22px;
+        }
+
+        @media (min-width: 640px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1120px) {
+            .product-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 20px;
+            }
+        }
+
+        .product-card {
+            background-color: #ffffff;
+            border: 1px solid var(--kraft-200);
+            border-radius: var(--radius-2xl);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--emerald-400);
+        }
+
+        .product-visual-wrap {
+            position: relative;
+            height: 200px;
+            background: linear-gradient(135deg, var(--kraft-100) 0%, var(--kraft-50) 55%, var(--emerald-50) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid var(--kraft-200);
+            cursor: pointer;
+            padding: 16px;
+        }
+
+        .badge-category {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 4px 10px;
+            border-radius: var(--radius-full);
+            background-color: rgba(255, 255, 255, 0.96);
+            color: var(--emerald-900);
+            border: 1px solid var(--emerald-100);
+            font-size: 10.5px;
+            font-weight: 800;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .badge-custom-pill {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 4px 9px;
+            border-radius: var(--radius-full);
+            background-color: var(--emerald-700);
+            color: #ffffff;
+            font-size: 10.5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            box-shadow: var(--shadow-sm);
+            transition: background-color 0.2s ease;
+        }
+
+        .product-visual-wrap:hover .badge-custom-pill {
+            background-color: var(--emerald-900);
+        }
+
+        .badge-min-qty {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            padding: 3px 9px;
+            border-radius: var(--radius-sm);
+            background-color: var(--kraft-900);
+            color: var(--kraft-100);
+            font-size: 10.5px;
+            font-weight: 700;
+        }
+
+        .badge-en-ref {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            padding: 3px 8px;
+            border-radius: var(--radius-sm);
+            background-color: rgba(255, 255, 255, 0.85);
+            color: var(--kraft-800);
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .product-body {
+            padding: 18px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .product-title {
+            font-size: 16.5px;
+            font-weight: 800;
+            color: var(--stone-900);
+            line-height: 1.3;
+            cursor: pointer;
+            transition: color 0.15s ease;
+        }
+
+        .product-title:hover {
+            color: var(--emerald-700);
+        }
+
+        .product-dims {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--kraft-700);
+            margin-top: 5px;
+        }
+
+        .product-desc {
+            font-size: 13px;
+            color: var(--stone-600);
+            margin-top: 7px;
+            line-height: 1.48;
+        }
+
+        .product-pricing-box {
+            padding-top: 12px;
+            border-top: 1px solid var(--stone-100);
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .price-label {
+            font-size: 11px;
+            color: var(--stone-500);
+            display: block;
+        }
+
+        .unit-price-val {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--emerald-800);
+        }
+
+        .subtotal-val {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--kraft-800);
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .customize-open-btn {
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: var(--radius-md);
+            background-color: var(--emerald-50);
+            color: var(--emerald-900);
+            border: 1.5px solid var(--emerald-500);
+            font-size: 12.5px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .customize-open-btn:hover {
+            background-color: var(--emerald-700);
+            color: #ffffff;
+            border-color: var(--emerald-700);
+        }
+
+        .qty-action-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .stepper {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid var(--stone-300);
+            border-radius: var(--radius-md);
+            background-color: var(--stone-50);
+            overflow: hidden;
+            height: 38px;
+            flex-shrink: 0;
+        }
+
+        .stepper-btn {
+            width: 30px;
+            height: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--stone-700);
+            background-color: var(--stone-50);
+            transition: background-color 0.15s ease;
+        }
+
+        .stepper-btn:hover {
+            background-color: var(--stone-200);
+        }
+
+        .stepper-input {
+            width: 42px;
+            height: 100%;
+            text-align: center;
+            border: none;
+            border-left: 1px solid var(--stone-200);
+            border-right: 1px solid var(--stone-200);
+            background-color: #ffffff;
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--stone-900);
+            outline: none;
+            -moz-appearance: textfield;
+        }
+
+        .stepper-input::-webkit-inner-spin-button,
+        .stepper-input::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .add-cart-btn {
+            flex: 1;
+            height: 38px;
+            padding: 0 10px;
+            border-radius: var(--radius-md);
+            background-color: var(--emerald-600);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .add-cart-btn:hover {
+            background-color: var(--emerald-700);
+        }
+
+        .add-cart-btn:active {
+            transform: scale(0.98);
+        }
+
+        .empty-catalog {
+            text-align: center;
+            padding: 56px 20px;
+            background-color: #ffffff;
+            border: 1px solid var(--kraft-200);
+            border-radius: var(--radius-2xl);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .empty-icon-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius-xl);
+            background-color: var(--kraft-100);
+            color: var(--kraft-700);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+
+        /* =====================================================================
+           MODALE STUDIO DE PERSONNALISATION & GÉNÉRATION D'IMAGE 3D CANVAS
+           ===================================================================== */
+        .custom-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(2, 44, 34, 0.72);
+            backdrop-filter: blur(4px);
+            z-index: 55;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            overflow-y: auto;
+        }
+
+        @media (min-width: 640px) {
+            .custom-modal-backdrop {
+                padding: 24px;
+            }
+        }
+
+        .custom-modal-dialog {
+            background-color: #ffffff;
+            border-radius: var(--radius-2xl);
+            width: 100%;
+            max-width: 1040px;
+            max-height: 92vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 24px 48px rgba(2, 44, 34, 0.35);
+            border: 1px solid var(--kraft-200);
+            animation: modalPop 0.22s ease-out;
+        }
+
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.96) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .custom-modal-header {
+            padding: 16px 20px;
+            background: linear-gradient(135deg, var(--emerald-950), var(--emerald-800));
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .custom-modal-title-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .custom-modal-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-md);
+            background-color: rgba(255, 255, 255, 0.14);
+            color: var(--emerald-300);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .custom-modal-title {
+            font-size: 17px;
+            font-weight: 800;
+            line-height: 1.25;
+        }
+
+        @media (min-width: 640px) {
+            .custom-modal-title {
+                font-size: 19px;
+            }
+        }
+
+        .custom-modal-sub {
+            font-size: 12px;
+            color: var(--emerald-200);
+        }
+
+        .custom-modal-body {
+            display: grid;
+            grid-template-columns: 1fr;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        @media (min-width: 900px) {
+            .custom-modal-body {
+                grid-template-columns: 1.08fr 1fr;
+            }
+        }
+
+        .studio-preview-col {
+            background: radial-gradient(circle at top, #ffffff 0%, var(--kraft-100) 75%, var(--kraft-200) 100%);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            border-bottom: 1px solid var(--kraft-200);
+        }
+
+        @media (min-width: 900px) {
+            .studio-preview-col {
+                border-bottom: none;
+                border-right: 1px solid var(--kraft-200);
+                padding: 24px;
+            }
+        }
+
+        .studio-canvas-frame {
+            position: relative;
+            width: 100%;
+            max-width: 460px;
+            aspect-ratio: 4 / 3;
+            background-color: #ffffff;
+            border-radius: var(--radius-xl);
+            border: 2px solid var(--kraft-300);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #customPreviewCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .studio-rendering-overlay {
+            position: absolute;
+            inset: 0;
+            background-color: rgba(255, 255, 255, 0.86);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--emerald-900);
+            z-index: 5;
+        }
+
+        .studio-spinner {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 3.5px solid var(--emerald-100);
+            border-top-color: var(--emerald-600);
+            animation: spin 0.75s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .studio-preview-actions {
+            width: 100%;
+            max-width: 460px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn-generate-render {
+            flex: 1;
+            min-width: 190px;
+            padding: 11px 16px;
+            border-radius: var(--radius-lg);
+            background: linear-gradient(135deg, var(--emerald-600), var(--emerald-800));
+            color: #ffffff;
+            font-size: 13.5px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+            transition: transform 0.15s ease, filter 0.2s ease;
+        }
+
+        .btn-generate-render:hover {
+            filter: brightness(1.06);
+        }
+
+        .btn-generate-render:active {
+            transform: scale(0.98);
+        }
+
+        .btn-download-render {
+            padding: 11px 14px;
+            border-radius: var(--radius-lg);
+            background-color: #ffffff;
+            color: var(--stone-800);
+            border: 1.5px solid var(--stone-300);
+            font-size: 13px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: background-color 0.15s ease;
+        }
+
+        .btn-download-render:hover {
+            background-color: var(--stone-100);
+        }
+
+        .studio-summary-strip {
+            width: 100%;
+            max-width: 460px;
+            background-color: #ffffff;
+            border: 1px solid var(--kraft-200);
+            border-radius: var(--radius-lg);
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .studio-controls-col {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            background-color: #ffffff;
+        }
+
+        @media (min-width: 900px) {
+            .studio-controls-col {
+                padding: 24px;
+            }
+        }
+
+        .control-block {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .control-label {
+            font-size: 12.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--stone-700);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .color-swatches-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .color-swatch-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            border-radius: var(--radius-md);
+            border: 2px solid var(--stone-200);
+            background-color: var(--stone-50);
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--stone-800);
+            text-align: left;
+            transition: all 0.15s ease;
+        }
+
+        .color-swatch-btn:hover {
+            border-color: var(--emerald-400);
+        }
+
+        .color-swatch-btn.active {
+            border-color: var(--emerald-700);
+            background-color: var(--emerald-50);
+            color: var(--emerald-950);
+        }
+
+        .swatch-circle {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(0, 0, 0, 0.22);
+            flex-shrink: 0;
+        }
+
+        .size-presets-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        @media (min-width: 480px) {
+            .size-presets-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .size-preset-btn {
+            padding: 8px 6px;
+            border-radius: var(--radius-md);
+            border: 1.5px solid var(--stone-200);
+            background-color: #ffffff;
+            text-align: center;
+            transition: all 0.15s ease;
+        }
+
+        .size-preset-btn:hover {
+            border-color: var(--emerald-500);
+        }
+
+        .size-preset-btn.active {
+            border-color: var(--emerald-700);
+            background-color: var(--emerald-50);
+        }
+
+        .preset-tag {
+            display: block;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--emerald-900);
+        }
+
+        .preset-dim {
+            display: block;
+            font-size: 10.5px;
+            font-weight: 600;
+            color: var(--stone-600);
+            margin-top: 2px;
+        }
+
+        .dims-inputs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .dim-input-card {
+            background-color: var(--stone-50);
+            border: 1px solid var(--stone-200);
+            border-radius: var(--radius-md);
+            padding: 8px 10px;
+        }
+
+        .dim-input-card label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--stone-500);
+            margin-bottom: 4px;
+        }
+
+        .dim-input-card input {
+            width: 100%;
+            border: 1px solid var(--stone-300);
+            border-radius: 6px;
+            padding: 6px 8px;
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--stone-900);
+            background-color: #ffffff;
+            outline: none;
+        }
+
+        .dim-input-card input:focus {
+            border-color: var(--emerald-600);
+        }
+
+        .studio-checkout-bar {
+            margin-top: auto;
+            padding-top: 14px;
+            border-top: 1px solid var(--stone-200);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .studio-price-summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: var(--kraft-50);
+            border: 1px solid var(--kraft-200);
+            border-radius: var(--radius-lg);
+            padding: 12px 14px;
+        }
+
+        /* =====================================================================
+           BANDEAU SERVICE CLIENT & GARANTIE QUALITÉ
+           ===================================================================== */
+        .sav-section {
+            padding-top: 8px;
+            padding-bottom: 24px;
+        }
+
+        .sav-banner {
+            background: linear-gradient(90deg, var(--emerald-50) 0%, var(--kraft-100) 50%, var(--emerald-50) 100%);
+            border: 1px solid var(--emerald-100);
+            border-radius: var(--radius-2xl);
+            padding: 22px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        @media (min-width: 1024px) {
+            .sav-banner {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                padding: 28px;
+            }
+        }
+
+        .sav-content {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            max-width: 780px;
+        }
+
+        .sav-icon-box {
+            width: 46px;
+            height: 46px;
+            border-radius: var(--radius-lg);
+            background-color: var(--emerald-800);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .sav-tag {
+            display: block;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--emerald-800);
+            margin-bottom: 4px;
+        }
+
+        .sav-text {
+            font-size: 14px;
+            color: var(--stone-800);
+            font-weight: 500;
+        }
+
+        .sav-text a {
+            font-weight: 700;
+            color: var(--emerald-800);
+            text-decoration: underline;
+        }
+
+        .sav-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .sav-wa-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 16px;
+            border-radius: var(--radius-lg);
+            background-color: var(--emerald-800);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            transition: background-color 0.2s ease;
+        }
+
+        .sav-wa-btn:hover {
+            background-color: var(--emerald-950);
+        }
+
+        .sav-call-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 12px 16px;
+            border-radius: var(--radius-lg);
+            background-color: #ffffff;
+            color: var(--stone-800);
+            border: 1px solid var(--stone-300);
+            font-size: 13px;
+            font-weight: 700;
+            transition: background-color 0.2s ease;
+        }
+
+        .sav-call-btn:hover {
+            background-color: var(--stone-100);
+        }
+
+        /* =====================================================================
+           FLOATING CART BAR
+           ===================================================================== */
+        .floating-cart-bar {
+            position: fixed;
+            bottom: 16px;
+            left: 16px;
+            right: 16px;
+            z-index: 30;
+        }
+
+        @media (min-width: 640px) {
+            .floating-cart-bar {
+                left: auto;
+                right: 24px;
+                bottom: 24px;
+            }
+        }
+
+        .floating-cart-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 12px 18px;
+            border-radius: var(--radius-xl);
+            background-color: var(--emerald-900);
+            color: #ffffff;
+            border: 1px solid var(--emerald-700);
+            box-shadow: var(--shadow-lg);
+            transition: background-color 0.2s ease;
+        }
+
+        .floating-cart-btn:hover {
+            background-color: var(--emerald-800);
+        }
+
+        .floating-cart-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .floating-count-badge {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-md);
+            background-color: var(--emerald-500);
+            color: var(--emerald-950);
+            font-size: 14px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .floating-sub {
+            display: block;
+            font-size: 11px;
+            color: var(--emerald-200);
+            text-align: left;
+        }
+
+        .floating-total {
+            font-size: 15px;
+            font-weight: 800;
+            display: block;
+            text-align: left;
+        }
+
+        .floating-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--emerald-300);
+        }
+
+        /* =====================================================================
+           FOOTER
+           ===================================================================== */
+        .site-footer {
+            background-color: var(--stone-900);
+            color: var(--stone-300);
+            border-top: 1px solid var(--stone-800);
+            margin-top: auto;
+            padding-top: 36px;
+            padding-bottom: 36px;
+        }
+
+        .footer-top {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            justify-content: space-between;
+        }
+
+        @media (min-width: 768px) {
+            .footer-top {
+                flex-direction: row;
+                align-items: center;
+            }
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-monogram {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-md);
+            background-color: var(--emerald-600);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .footer-name {
+            font-size: 18px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .footer-tagline {
+            font-size: 12px;
+            color: var(--stone-400);
+        }
+
+        .footer-contacts {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 13.5px;
+        }
+
+        @media (min-width: 640px) {
+            .footer-contacts {
+                flex-direction: row;
+                align-items: center;
+                gap: 16px;
+            }
+        }
+
+        .footer-contacts a:hover {
+            color: var(--emerald-400);
+        }
+
+        .dot-green {
+            width: 8px;
+            height: 8px;
+            border-radius: var(--radius-full);
+            background-color: var(--emerald-500);
+            display: inline-block;
+            margin-right: 6px;
+        }
+
+        .dot-amber {
+            width: 8px;
+            height: 8px;
+            border-radius: var(--radius-full);
+            background-color: #fbbf24;
+            display: inline-block;
+            margin-right: 6px;
+        }
+
+        .footer-bottom {
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid var(--stone-800);
+            font-size: 12px;
+            color: var(--stone-400);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            justify-content: space-between;
+        }
+
+        @media (min-width: 640px) {
+            .footer-bottom {
+                flex-direction: row;
+                align-items: center;
+            }
+        }
+
+        .footer-bottom a {
+            color: var(--stone-200);
+            text-decoration: underline;
+        }
+
+        /* =====================================================================
+           CART DRAWER, MOMO / OM PAYMENT & OFFICIAL RECEIPT
+           ===================================================================== */
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(28, 25, 23, 0.62);
+            z-index: 50;
+        }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            height: 100%;
+            width: 100%;
+            max-width: 540px;
+            background-color: #ffffff;
+            z-index: 51;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-lg);
+            transform: translateX(100%);
+            transition: transform 0.28s ease;
+        }
+
+        .cart-drawer.open {
+            transform: translateX(0);
+        }
+
+        .drawer-header {
+            padding: 16px 20px;
+            background-color: var(--emerald-950);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .drawer-header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .drawer-title {
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .drawer-sub {
+            font-size: 12px;
+            color: var(--emerald-300);
+        }
+
+        .drawer-close-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-md);
+            background-color: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .drawer-close-btn:hover {
+            background-color: rgba(255, 255, 255, 0.22);
+        }
+
+        .drawer-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .cart-items-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .cart-item-card {
+            padding: 14px;
+            border-radius: var(--radius-xl);
+            background-color: var(--stone-50);
+            border: 1px solid var(--stone-200);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .cart-item-thumb {
+            width: 56px;
+            height: 46px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--stone-300);
+            background-color: #ffffff;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .cart-item-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--stone-900);
+            line-height: 1.25;
+        }
+
+        .cart-item-specs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-top: 4px;
+        }
+
+        .spec-tag {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 6px;
+            background-color: var(--emerald-50);
+            color: var(--emerald-900);
+            border: 1px solid var(--emerald-100);
+        }
+
+        .cart-item-meta {
+            font-size: 12px;
+            color: var(--stone-500);
+            margin-top: 3px;
+        }
+
+        .cart-item-subtotal {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--emerald-700);
+            margin-top: 3px;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .mini-stepper {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid var(--stone-300);
+            border-radius: var(--radius-sm);
+            background-color: #ffffff;
+            height: 32px;
+            overflow: hidden;
+        }
+
+        .mini-stepper button {
+            width: 26px;
+            height: 100%;
+            font-weight: 700;
+            color: var(--stone-700);
+            background-color: #ffffff;
+        }
+
+        .mini-stepper button:hover {
+            background-color: var(--stone-100);
+        }
+
+        .mini-stepper input {
+            width: 40px;
+            height: 100%;
+            text-align: center;
+            border: none;
+            border-left: 1px solid var(--stone-200);
+            border-right: 1px solid var(--stone-200);
+            font-size: 12.5px;
+            font-weight: 800;
+            color: var(--stone-900);
+            outline: none;
+        }
+
+        .remove-item-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-sm);
+            color: var(--danger);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .remove-item-btn:hover {
+            background-color: #fef2f2;
+        }
+
+        .form-section {
+            padding-top: 16px;
+            border-top: 1px solid var(--stone-200);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .form-section-title {
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--stone-500);
+        }
+
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        @media (min-width: 480px) {
+            .form-grid-2 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--stone-700);
+            margin-bottom: 5px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--stone-300);
+            background-color: #ffffff;
+            font-size: 13.5px;
+            color: var(--stone-900);
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--emerald-600);
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+        }
+
+        /* Bloc Paiement Direct MoMo / OM dans le panier */
+        .direct-pay-box {
+            background-color: var(--kraft-50);
+            border: 1px solid var(--kraft-300);
+            border-radius: var(--radius-xl);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .direct-pay-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .direct-pay-badge {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: var(--radius-full);
+            background-color: var(--emerald-100);
+            color: var(--emerald-900);
+        }
+
+        .operator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .operator-btn {
+            padding: 11px 12px;
+            border-radius: var(--radius-lg);
+            border: 2px solid var(--stone-200);
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 2px;
+            text-align: left;
+            transition: all 0.18s ease;
+        }
+
+        .operator-btn .op-name {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--stone-900);
+        }
+
+        .operator-btn .op-code {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--stone-500);
+        }
+
+        .operator-btn.active-momo {
+            border-color: #eab308;
+            background-color: #fefce8;
+        }
+
+        .operator-btn.active-om {
+            border-color: var(--om);
+            background-color: #fff7ed;
+        }
+
+        .merchant-notice {
+            background-color: #ffffff;
+            border: 1px dashed var(--kraft-400);
+            border-radius: var(--radius-md);
+            padding: 10px 12px;
+            font-size: 12.5px;
+            color: var(--stone-700);
+        }
+
+        .merchant-notice strong {
+            color: var(--emerald-900);
+        }
+
+        .pay-momo-btn {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: var(--radius-lg);
+            background-color: var(--emerald-800);
+            color: #ffffff;
+            font-size: 13.5px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background-color 0.2s ease;
+        }
+
+        .pay-momo-btn:hover {
+            background-color: var(--emerald-950);
+        }
+
+        /* Reçu Officiel Green Box */
+        .receipt-card {
+            background-color: #ffffff;
+            border: 2px solid var(--emerald-600);
+            border-radius: var(--radius-xl);
+            padding: 18px;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .receipt-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed var(--stone-300);
+        }
+
+        .receipt-brand {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--emerald-950);
+        }
+
+        .receipt-ref {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--emerald-700);
+            margin-top: 2px;
+        }
+
+        .receipt-status {
+            padding: 4px 10px;
+            border-radius: var(--radius-full);
+            background-color: var(--emerald-100);
+            color: var(--emerald-900);
+            font-size: 11px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .receipt-meta {
+            font-size: 12.5px;
+            color: var(--stone-700);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .receipt-items {
+            border-top: 1px solid var(--stone-200);
+            border-bottom: 1px solid var(--stone-200);
+            padding-top: 10px;
+            padding-bottom: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 12.5px;
+        }
+
+        .receipt-line {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .receipt-total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--emerald-950);
+        }
+
+        .receipt-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .receipt-secondary-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .btn-outline-action {
+            padding: 10px 12px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--stone-300);
+            background-color: var(--stone-50);
+            color: var(--stone-800);
+            font-size: 12.5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: background-color 0.15s ease;
+        }
+
+        .btn-outline-action:hover {
+            background-color: var(--stone-200);
+        }
+
+        .btn-new-order {
+            padding: 9px 12px;
+            border-radius: var(--radius-md);
+            background-color: var(--kraft-100);
+            color: var(--kraft-900);
+            font-size: 12px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .btn-new-order:hover {
+            background-color: var(--kraft-200);
+        }
+
+        .drawer-footer {
+            padding: 18px 20px;
+            background-color: var(--kraft-50);
+            border-top: 1px solid var(--kraft-200);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .grand-total-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .grand-total-label {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--stone-600);
+        }
+
+        .grand-total-value {
+            font-size: 23px;
+            font-weight: 800;
+            color: var(--emerald-900);
+        }
+
+        .whatsapp-checkout-btn {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: var(--radius-xl);
+            background-color: var(--whatsapp);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.28);
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .whatsapp-checkout-btn:hover {
+            background-color: var(--whatsapp-dark);
+        }
+
+        .whatsapp-checkout-btn:active {
+            transform: scale(0.99);
+        }
+
+        .checkout-note {
+            font-size: 11.5px;
+            text-align: center;
+            color: var(--stone-500);
+        }
+
+        /* =====================================================================
+           TOAST NOTIFICATION (NO ALERT())
+           ===================================================================== */
+        .toast-container {
+            position: fixed;
+            top: 82px;
+            right: 16px;
+            left: 16px;
+            z-index: 65;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+            pointer-events: none;
+        }
+
+        .toast-msg {
+            pointer-events: auto;
+            max-width: 420px;
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: var(--radius-lg);
+            color: #ffffff;
+            font-size: 13.5px;
+            font-weight: 600;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast-success { background-color: var(--emerald-900); }
+        .toast-warning { background-color: var(--warning); }
+        .toast-error { background-color: var(--danger); }
+
+        .toast-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: var(--radius-full);
+            background-color: #ffffff;
+            flex-shrink: 0;
+        }
+
+        /* =====================================================================
+           PRINT STYLES FOR OFFICIAL RECEIPT
+           ===================================================================== */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #officialReceiptBox, #officialReceiptBox * {
+                visibility: visible;
+            }
+            #officialReceiptBox {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                border: 1px solid #000000;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================================
+         BARRE DE NAVIGATION (HEADER)
+         ===================================================================== -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#" class="brand-link">
+                <div class="brand-logo" aria-hidden="true">
+                    <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path>
+                        <path d="m3.3 7 8.7 5 8.7-5"></path>
+                        <path d="M12 22V12"></path>
+                    </svg>
+                </div>
+                <div>
+                    <span class="brand-title">Green <span>Box</span></span>
+                    <span class="brand-subtitle">8 Gammes de Cartons &amp; Emballages Sur-Mesure</span>
+                </div>
+            </a>
+
+            <div class="header-actions">
+                <a href="https://wa.me/237677362667?text=Bonjour%20Green%20Box%2C%20je%20souhaite%20avoir%20des%20informations%20sur%20vos%208%20gammes%20de%20cartons."
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="wa-quick-btn">
+                    <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"></path>
+                    </svg>
+                    <span>+237 677 36 26 67</span>
+                </a>
+
+                <button type="button" onclick="openCartDrawer()" class="cart-open-btn" aria-label="Ouvrir le panier">
+                    <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"></path>
+                    </svg>
+                    <span class="cart-label-desktop">Panier</span>
+                    <span id="cartBadgeCount" class="cart-badge">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         BANNIÈRE HERO
+         ===================================================================== -->
+    <section class="hero-section">
+        <div class="container hero-grid">
+            <div>
+                <div class="hero-pill">
+                    <span class="hero-dot"></span>
+                    <span>8 Gammes Professionnelles • Personnalisation 3D • Min. 5 unités</span>
+                </div>
+                <h1 class="hero-title">
+                    Nos cartons spécialisés, <span class="accent-kraft">sur-mesure</span> et <span class="accent-green">écologiques</span>.
+                </h1>
+                <p class="hero-desc">
+                    Découvrez nos <strong>8 gammes complètes d'emballages</strong> : produits frais, hydrofuge ciré, isothermes compacts ou expédition, croisillons bouteilles, coffrets rigides aimantés et caisses-palettes export. Personnalisez la <strong>couleur</strong> et les <strong>dimensions</strong> en 3D avant de commander.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#catalogue" class="btn-primary-light">Explorer les 8 gammes</a>
+                    <a href="https://wa.me/237677362667?text=Bonjour%20Green%20Box%2C%20je%20souhaite%20commander%20des%20cartons."
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn-secondary-glass">
+                        <span>WhatsApp Commandes :</span>
+                        <strong>677 36 26 67</strong>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-card">
+                <h2 class="hero-card-title">
+                    <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                    </svg>
+                    <span>Comment commander sur Green Box ?</span>
+                </h2>
+                <ul class="steps-list">
+                    <li class="step-item">
+                        <span class="step-num">1</span>
+                        <span>Sélectionnez l'une de nos <strong>8 gammes</strong> (<strong>minimum 5 unités</strong>) pour choisir sa <strong>couleur</strong>, ses <strong>dimensions</strong> et générer son aperçu 3D.</span>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-num">2</span>
+                        <span>Validez votre panier directement sur <strong>WhatsApp (+237 677 36 26 67)</strong> ou payez par <strong>MTN MoMo / Orange Money</strong>.</span>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-num kraft-badge">3</span>
+                        <span>Téléchargez votre <strong>aperçu carton</strong> et votre <strong>reçu officiel Green Box</strong> pour confirmation immédiate.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         CATALOGUE PRINCIPAL (8 GAMMES SPÉCIALISÉES)
+         ===================================================================== -->
+    <main id="catalogue" class="container main-content">
+        <div class="catalog-header">
+            <div>
+                <h2 class="section-title">Nos 8 Gammes de Cartons Spécialisés</h2>
+                <p class="section-subtitle">Cliquez sur un carton pour personnaliser sa couleur, ses dimensions et générer son aperçu • Min. 5 unités.</p>
+            </div>
+
+            <div class="search-box">
+                <span class="search-icon" aria-hidden="true">
+                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"></path>
+                    </svg>
+                </span>
+                <input type="text"
+                       id="searchInput"
+                       oninput="renderCatalog()"
+                       placeholder="Rechercher un carton, croisillon, isotherme..."
+                       class="search-input">
+            </div>
+        </div>
+
+        <div id="categoryTabs" class="category-tabs" role="tablist" aria-label="Catégories de cartons"></div>
+
+        <div id="productGrid" class="product-grid"></div>
+
+        <div id="emptyCatalogState" class="empty-catalog hidden">
+            <div class="empty-icon-circle">
+                <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"></path>
+                </svg>
+            </div>
+            <h3 class="product-title">Aucun carton trouvé</h3>
+            <p class="product-desc" style="margin-bottom: 16px;">Essayez une autre catégorie ou effacez votre recherche.</p>
+            <button type="button" onclick="resetCatalogFilters()" class="cart-open-btn">
+                Afficher les 8 gammes
+            </button>
+        </div>
+    </main>
+
+    <!-- =====================================================================
+         BANDEAU SERVICE CLIENT & GARANTIE QUALITÉ
+         ===================================================================== -->
+    <section class="container sav-section">
+        <div class="sav-banner">
+            <div class="sav-content">
+                <div class="sav-icon-box" aria-hidden="true">
+                    <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <span class="sav-tag">Service Client &amp; Garantie Green Box</span>
+                    <p class="sav-text">
+                        En cas de problème lié aux cartons ou tout autre défaut relevant de notre responsabilité, veuillez contacter notre service client au
+                        <a href="tel:+237621531624">+237 621 53 16 24</a> (appel ou WhatsApp) ou directement sur le numéro utilisé lors de votre commande
+                        (<a href="https://wa.me/237677362667" target="_blank" rel="noopener noreferrer">+237 677 36 26 67</a>).
+                    </p>
+                </div>
+            </div>
+
+            <div class="sav-actions">
+                <a href="https://wa.me/237621531624?text=Bonjour%20le%20Service%20Client%20Green%20Box%2C%20je%20vous%20contacte%20concernant%20un%20probl%C3%A8me%20li%C3%A9%20aux%20cartons%20ou%20une%20commande."
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="sav-wa-btn">
+                    <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"></path>
+                    </svg>
+                    <span>SAV WhatsApp : +237 621 53 16 24</span>
+                </a>
+                <a href="tel:+237621531624" class="sav-call-btn">
+                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"></path>
+                    </svg>
+                    <span>Appeler</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         BARRE FLOTTANTE DU PANIER
+         ===================================================================== -->
+    <div id="floatingCartBar" class="floating-cart-bar hidden">
+        <button type="button" onclick="openCartDrawer()" class="floating-cart-btn">
+            <div class="floating-cart-left">
+                <span id="floatingCartCount" class="floating-count-badge">0</span>
+                <div>
+                    <span class="floating-sub">Total estimé</span>
+                    <span id="floatingCartTotal" class="floating-total">0 FCFA</span>
+                </div>
+            </div>
+            <span class="floating-cta">
+                <span>Commander</span>
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"></path>
+                </svg>
+            </span>
+        </button>
+    </div>
+
+    <!-- =====================================================================
+         PIED DE PAGE (FOOTER)
+         ===================================================================== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="footer-monogram">GB</div>
+                    <div>
+                        <p class="footer-name">Green Box</p>
+                        <p class="footer-tagline">Nos 8 Gammes de Cartons &amp; Emballages Sur-Mesure • Cameroun</p>
+                    </div>
+                </div>
+
+                <div class="footer-contacts">
+                    <a href="https://wa.me/237677362667" target="_blank" rel="noopener noreferrer">
+                        <span class="dot-green"></span>
+                        Commandes WhatsApp : <strong>+237 677 36 26 67</strong>
+                    </a>
+                    <a href="https://wa.me/237621531624" target="_blank" rel="noopener noreferrer">
+                        <span class="dot-amber"></span>
+                        Service Client : <strong>+237 621 53 16 24</strong>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>
+                    En cas de problème lié aux cartons ou tout autre défaut relevant de notre responsabilité, veuillez contacter notre service client au
+                    <a href="tel:+237621531624">+237 621 53 16 24</a> ou directement sur le numéro utilisé lors de votre commande
+                    (<a href="https://wa.me/237677362667" target="_blank" rel="noopener noreferrer">+237 677 36 26 67</a>).
+                </p>
+                <span>© 2026 Green Box</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         MODALE INTERACTIVE DE PERSONNALISATION & GÉNÉRATION D'IMAGE 3D
+         ===================================================================== -->
+    <div id="customizerModalBackdrop" class="custom-modal-backdrop hidden" onclick="handleBackdropModalClick(event)">
+        <div class="custom-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="customModalTitle">
+            <div class="custom-modal-header">
+                <div class="custom-modal-title-group">
+                    <div class="custom-modal-icon" aria-hidden="true">
+                        <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 0 0-5.78 1.128 2.25 2.25 0 0 1-2.4 2.245 4.5 4.5 0 0 0 8.4-2.245c0-.399-.078-.78-.22-1.128Zm0 0a15.998 15.998 0 0 0 3.388-1.62m-5.043-.025a15.994 15.994 0 0 1 1.622-3.395m3.42 3.42a15.995 15.995 0 0 0 4.764-4.648l3.876-5.814a1.151 1.151 0 0 0-1.597-1.597L14.146 6.32a15.996 15.996 0 0 0-4.649 4.763m3.42 3.42a6.776 6.776 0 0 0-3.42-3.42"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 id="customModalTitle" class="custom-modal-title">Personnaliser votre carton</h3>
+                        <p id="customModalSubtitle" class="custom-modal-sub">Choisissez la couleur, les dimensions et générez l'image de votre emballage</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeCustomizerModal()" class="drawer-close-btn" aria-label="Fermer le studio">
+                    <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="custom-modal-body">
+                <!-- Colonne Gauche : Rendu Visuel Généré -->
+                <div class="studio-preview-col">
+                    <div class="studio-canvas-frame">
+                        <canvas id="customPreviewCanvas" width="800" height="600"></canvas>
+                        <div id="studioRenderingOverlay" class="studio-rendering-overlay hidden">
+                            <div class="studio-spinner"></div>
+                            <span>Génération de l'aperçu personnalisé...</span>
+                        </div>
+                    </div>
+
+                    <div class="studio-preview-actions">
+                        <button type="button" onclick="triggerCustomRenderGeneration(true)" class="btn-generate-render">
+                            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456Z"></path>
+                            </svg>
+                            <span>Générer l'image personnalisée</span>
+                        </button>
+                        <button type="button" onclick="downloadGeneratedCartonImage()" class="btn-download-render" title="Télécharger l'image PNG">
+                            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"></path>
+                            </svg>
+                            <span>Télécharger PNG</span>
+                        </button>
+                    </div>
+
+                    <div class="studio-summary-strip">
+                        <div>
+                            <span style="font-size: 11px; color: var(--stone-500); display: block;">Configuration actuelle</span>
+                            <strong id="studioConfigSummaryText" style="font-size: 12.5px; color: var(--emerald-950);">Kraft Naturel • 40 × 30 × 20 cm</strong>
+                        </div>
+                        <span class="direct-pay-badge">Aperçu HD</span>
+                    </div>
+                </div>
+
+                <!-- Colonne Droite : Contrôles Couleur, Dimensions, Texte & Ajout Panier -->
+                <div class="studio-controls-col">
+                    <!-- 1. Choix de la couleur -->
+                    <div class="control-block">
+                        <div class="control-label">
+                            <span>1. Couleur du carton</span>
+                            <span id="selectedColorNameLabel" style="color: var(--emerald-700);">Kraft Naturel</span>
+                        </div>
+                        <div id="colorSwatchesGrid" class="color-swatches-grid"></div>
+                    </div>
+
+                    <!-- 2. Choix des dimensions -->
+                    <div class="control-block">
+                        <div class="control-label">
+                            <span>2. Dimensions (Longueur × Largeur × Hauteur)</span>
+                            <span style="font-size: 11px; color: var(--stone-500);">en cm</span>
+                        </div>
+                        <div id="sizePresetsGrid" class="size-presets-grid"></div>
+                        <div class="dims-inputs-grid">
+                            <div class="dim-input-card">
+                                <label for="dimLengthInput">Longueur (cm)</label>
+                                <input type="number" id="dimLengthInput" min="10" max="200" value="40" oninput="onCustomDimensionInput()">
+                            </div>
+                            <div class="dim-input-card">
+                                <label for="dimWidthInput">Largeur (cm)</label>
+                                <input type="number" id="dimWidthInput" min="10" max="200" value="30" oninput="onCustomDimensionInput()">
+                            </div>
+                            <div class="dim-input-card">
+                                <label for="dimHeightInput">Hauteur (cm)</label>
+                                <input type="number" id="dimHeightInput" min="5" max="200" value="20" oninput="onCustomDimensionInput()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Marquage / Logo texte -->
+                    <div class="control-block">
+                        <div class="control-label">
+                            <span>3. Marquage / Nom de marque (Optionnel)</span>
+                            <span style="font-size: 11px; color: var(--stone-500);">Imprimé sur le carton</span>
+                        </div>
+                        <input type="text"
+                               id="customBrandTextInput"
+                               maxlength="28"
+                               placeholder="Ex: GREEN BOX / VOTRE MARQUE"
+                               oninput="onCustomTextInput()"
+                               class="form-control">
+                    </div>
+
+                    <!-- 4. Quantité et validation vers le panier -->
+                    <div class="studio-checkout-bar">
+                        <div class="studio-price-summary">
+                            <div>
+                                <span style="font-size: 11.5px; color: var(--stone-500); display: block;">Prix unitaire ajusté</span>
+                                <strong id="studioUnitPriceText" style="font-size: 18px; color: var(--emerald-800);">0 FCFA</strong>
+                            </div>
+                            <div class="text-right">
+                                <span id="studioTotalLabelText" style="font-size: 11.5px; color: var(--stone-500); display: block;">Total (5 unités min.)</span>
+                                <strong id="studioTotalPriceText" style="font-size: 18px; color: var(--kraft-900);">0 FCFA</strong>
+                            </div>
+                        </div>
+
+                        <div class="qty-action-row">
+                            <div class="stepper">
+                                <button type="button" onclick="changeStudioQty(-1)" class="stepper-btn" aria-label="Diminuer la quantité">−</button>
+                                <input type="number" id="studioQtyInput" value="5" min="5" onchange="setStudioQty(this.value)" class="stepper-input" aria-label="Quantité personnalisée">
+                                <button type="button" onclick="changeStudioQty(1)" class="stepper-btn" aria-label="Augmenter la quantité">+</button>
+                            </div>
+                            <button type="button" onclick="addCustomizedCartonToCart()" class="add-cart-btn" style="height: 44px; font-size: 14px;">
+                                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272"></path>
+                                </svg>
+                                <span>Ajouter ce carton au panier</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         TIROIR PANIER : COMMANDE WHATSAPP + PAIEMENT MOMO / OM + REÇU OFFICIEL
+         ===================================================================== -->
+    <div id="cartDrawerBackdrop" onclick="closeCartDrawer()" class="drawer-backdrop hidden"></div>
+    <aside id="cartDrawer" class="cart-drawer" aria-label="Panier et validation de commande">
+        <div class="drawer-header">
+            <div class="drawer-header-left">
+                <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"></path>
+                </svg>
+                <div>
+                    <h3 class="drawer-title">Votre Commande Green Box</h3>
+                    <p class="drawer-sub">Minimum 5 unités par type de carton</p>
+                </div>
+            </div>
+            <button type="button" onclick="closeCartDrawer()" class="drawer-close-btn" aria-label="Fermer le panier">
+                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <div class="drawer-body">
+            <!-- Articles du panier -->
+            <div id="cartItemsContainer" class="cart-items-list"></div>
+
+            <!-- Formulaire coordonnées client -->
+            <div id="checkoutCustomerSection" class="form-section hidden">
+                <h4 class="form-section-title">1. Informations Client &amp; Livraison</h4>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label for="custName">Nom complet / Entreprise *</label>
+                        <input type="text" id="custName" placeholder="Ex: Paul Nkeng / Maison Bio" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="custPhone">Téléphone client *</label>
+                        <input type="tel" id="custPhone" placeholder="Ex: 699 00 00 00" class="form-control">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="custAddress">Ville &amp; Quartier de livraison *</label>
+                    <input type="text" id="custAddress" placeholder="Ex: Douala, Bonapriso" class="form-control">
+                </div>
+
+                <div class="form-group">
+                    <label for="custPaymentMethod">Mode de règlement choisi</label>
+                    <select id="custPaymentMethod" onchange="syncOperatorWithSelect()" class="form-control">
+                        <option value="Espèces à la livraison">Espèces à la livraison</option>
+                        <option value="MTN Mobile Money (MoMo)">MTN Mobile Money (MoMo)</option>
+                        <option value="Orange Money (OM)">Orange Money (OM)</option>
+                    </select>
+                </div>
+
+                <!-- Section Paiement Direct MTN MoMo / Orange Money + Reçu Officiel -->
+                <div id="directMobilePaySection" class="direct-pay-box">
+                    <div class="direct-pay-header">
+                        <span class="form-section-title" style="color: var(--emerald-950);">2. Paiement Direct MoMo / OM &amp; Reçu</span>
+                        <span class="direct-pay-badge">Reçu PDF / WhatsApp</span>
+                    </div>
+
+                    <div id="momoPaymentFormFields" style="display: flex; flex-direction: column; gap: 10px;">
+                        <div class="operator-grid">
+                            <button type="button" id="opBtnMomo" onclick="selectMobileOperator('momo')" class="operator-btn active-momo">
+                                <span class="op-name">MTN MoMo</span>
+                                <span class="op-code">Code USSD : *126#</span>
+                            </button>
+                            <button type="button" id="opBtnOm" onclick="selectMobileOperator('om')" class="operator-btn">
+                                <span class="op-name">Orange Money</span>
+                                <span class="op-code">Code USSD : #150#</span>
+                            </button>
+                        </div>
+
+                        <div id="operatorMerchantNotice" class="merchant-notice">
+                            Effectuez votre transfert <strong>MTN MoMo (*126#)</strong> vers le numéro Green Box : <strong>+237 677 36 26 67</strong>, puis renseignez votre numéro ci-dessous pour générer votre reçu.
+                        </div>
+
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="payerMobileNumber">Numéro payeur MoMo / OM *</label>
+                                <input type="tel" id="payerMobileNumber" placeholder="Ex: 670 00 00 00" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label for="mobileTxId">ID Transaction / Réf SMS (Optionnel)</label>
+                                <input type="text" id="mobileTxId" placeholder="Ex: TX-8849201" class="form-control">
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="generateOfficialReceipt()" class="pay-momo-btn">
+                            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25Z"></path>
+                            </svg>
+                            <span>Confirmer le paiement &amp; Générer le reçu</span>
+                        </button>
+                    </div>
+
+                    <!-- Reçu Officiel Généré -->
+                    <div id="officialReceiptBox" class="receipt-card hidden">
+                        <div class="receipt-top">
+                            <div>
+                                <div class="receipt-brand">REÇU OFFICIEL GREEN BOX</div>
+                                <div id="receiptNumberText" class="receipt-ref">Réf : GB-2026-0000</div>
+                            </div>
+                            <span class="receipt-status">PAIEMENT ENREGISTRÉ</span>
+                        </div>
+
+                        <div id="receiptMetaBox" class="receipt-meta"></div>
+                        <div id="receiptItemsBox" class="receipt-items"></div>
+                        <div id="receiptTotalBox" class="receipt-total-row"></div>
+
+                        <div class="receipt-actions">
+                            <button type="button" onclick="sendReceiptToWhatsApp()" class="whatsapp-checkout-btn">
+                                <svg class="icon-md" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"></path>
+                                </svg>
+                                <span>Envoyer le reçu sur WhatsApp pour confirmer</span>
+                            </button>
+
+                            <div class="receipt-secondary-row">
+                                <button type="button" onclick="copyReceiptText()" class="btn-outline-action">
+                                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 0 1-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H9.75"></path>
+                                    </svg>
+                                    <span>Copier le reçu</span>
+                                </button>
+                                <button type="button" onclick="window.print()" class="btn-outline-action">
+                                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0 1 10.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0 .229 2.523a1.125 1.125 0 0 1-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0 0 21 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 0 0-1.913-.247M6.34 18H5.25A2.25 2.25 0 0 1 3 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 0 1 1.913-.247m10.5 0a48.536 48.536 0 0 0-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5Zm-3 0h.008v.008H15V10.5Z"></path>
+                                    </svg>
+                                    <span>Imprimer / PDF</span>
+                                </button>
+                            </div>
+
+                            <button type="button" onclick="resetReceiptForm()" class="btn-new-order">
+                                Modifier le paiement ou générer un autre reçu
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pied du panier : Total + Validation directe WhatsApp -->
+        <div id="cartFooterSection" class="drawer-footer hidden">
+            <div class="grand-total-row">
+                <span class="grand-total-label">Total Général (<span id="cartTotalUnits">0</span> cartons)</span>
+                <span id="cartGrandTotal" class="grand-total-value">0 FCFA</span>
+            </div>
+
+            <button type="button" onclick="checkoutViaWhatsApp()" class="whatsapp-checkout-btn">
+                <svg class="icon-md" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"></path>
+                </svg>
+                <span>Valider sur WhatsApp (+237 677 36 26 67)</span>
+            </button>
+            <p class="checkout-note">
+                Redirection vers WhatsApp avec votre récapitulatif, personnalisations et mode de règlement.
+            </p>
+        </div>
+    </aside>
+
+    <!-- =====================================================================
+         TOAST CONTAINER
+         ===================================================================== -->
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+    <!-- =====================================================================
+         APPLICATION LOGIC & STUDIO DE RENDU 3D CANVAS (8 GAMMES)
+         ===================================================================== -->
+    <script>
+        const WHATSAPP_ORDER_PHONE = "237677362667";
+        const WHATSAPP_SAV_PHONE = "237621531624";
+        const MIN_CARTON_QTY = 5;
+        const STORAGE_KEY_CART = "greenbox_custom_cart_v3_8gammes";
+
+        // Palettes de couleurs disponibles pour la personnalisation
+        const COLOR_PALETTE = [
+            { id: "kraft", name: "Kraft Naturel", top: "#dfbe95", left: "#c89d6c", right: "#b08250", stroke: "#68442c", text: "#3b2313" },
+            { id: "white", name: "Blanc Pur", top: "#ffffff", left: "#f1f5f9", right: "#e2e8f0", stroke: "#94a3b8", text: "#064e3b" },
+            { id: "black", name: "Noir Mat", top: "#3f3f46", left: "#27272a", right: "#18181b", stroke: "#09090b", text: "#ffffff" },
+            { id: "red", name: "Rouge Luxe", top: "#ef4444", left: "#dc2626", right: "#b91c1c", stroke: "#7f1d1d", text: "#ffffff" },
+            { id: "emerald", name: "Vert Émeraude", top: "#10b981", left: "#059669", right: "#047857", stroke: "#022c22", text: "#ffffff" },
+            { id: "navy", name: "Bleu Marine", top: "#3b82f6", left: "#1d4ed8", right: "#1e3a8a", stroke: "#172554", text: "#ffffff" }
+        ];
+
+        // Les 8 gammes exactes visibles sur le visuel fourni
+        const CARTON_CATALOG = [
+            {
+                id: "gb-fresh-produce",
+                enLabel: "Fresh produce box",
+                name: "Carton Produits Frais & Maraîchers",
+                category: "Agroalimentaire",
+                dimensions: "40 x 30 x 20 cm",
+                defaultDims: { l: 40, w: 30, h: 20 },
+                defaultColorId: "kraft",
+                price: 650,
+                minQty: MIN_CARTON_QTY,
+                description: "Caisse ventilée qualité alimentaire (Food-Grade) avec trous d'aération pour fruits et légumes frais.",
+                art: "fresh",
+                presets: [
+                    { label: "S (5 kg)", l: 30, w: 20, h: 15 },
+                    { label: "M (10 kg)", l: 40, w: 30, h: 20 },
+                    { label: "L (15 kg)", l: 50, w: 35, h: 25 },
+                    { label: "XL (20 kg)", l: 60, w: 40, h: 30 }
+                ]
+            },
+            {
+                id: "gb-wax-coated",
+                enLabel: "Wax-coated box",
+                name: "Carton Ciré Hydrofuge",
+                category: "Résistant à l'Eau",
+                dimensions: "45 x 35 x 30 cm",
+                defaultDims: { l: 45, w: 35, h: 30 },
+                defaultColorId: "kraft",
+                price: 950,
+                minQty: MIN_CARTON_QTY,
+                description: "Carton traité à la cire déperlante (Water-Resistant) contre l'humidité, la condensation et l'eau.",
+                art: "wax",
+                presets: [
+                    { label: "S", l: 35, w: 25, h: 20 },
+                    { label: "M", l: 45, w: 35, h: 30 },
+                    { label: "L", l: 55, w: 40, h: 35 },
+                    { label: "XL", l: 65, w: 45, h: 40 }
+                ]
+            },
+            {
+                id: "gb-compact-insulated",
+                enLabel: "Compact insulated box",
+                name: "Carton Isotherme Compact",
+                category: "Isolation Thermique",
+                dimensions: "28 x 22 x 24 cm",
+                defaultDims: { l: 28, w: 22, h: 24 },
+                defaultColorId: "kraft",
+                price: 1250,
+                minQty: MIN_CARTON_QTY,
+                description: "Boîte compacte avec doublure aluminium thermique intérieure pour petits volumes sensibles et repas frais.",
+                art: "compact_insulated",
+                presets: [
+                    { label: "Mini 8L", l: 22, w: 18, h: 20 },
+                    { label: "Compact 15L", l: 28, w: 22, h: 24 },
+                    { label: "Medium 22L", l: 32, w: 26, h: 26 },
+                    { label: "Plus 30L", l: 36, w: 30, h: 28 }
+                ]
+            },
+            {
+                id: "gb-insulated-shipping",
+                enLabel: "Insulated shipping box",
+                name: "Carton d'Expédition Isotherme",
+                category: "Isolation Thermique",
+                dimensions: "45 x 40 x 38 cm",
+                defaultDims: { l: 45, w: 40, h: 38 },
+                defaultColorId: "kraft",
+                price: 1750,
+                minQty: MIN_CARTON_QTY,
+                description: "Caisse d'expédition grand format avec parois et rabats isolants en mousse métallisée haute protection.",
+                art: "shipping_insulated",
+                presets: [
+                    { label: "35 Litres", l: 38, w: 34, h: 30 },
+                    { label: "50 Litres", l: 45, w: 40, h: 38 },
+                    { label: "70 Litres", l: 52, w: 45, h: 42 },
+                    { label: "95 Litres", l: 60, w: 50, h: 48 }
+                ]
+            },
+            {
+                id: "gb-bottle-divider-box",
+                enLabel: "Bottle divider box",
+                name: "Carton à Croisillons Bouteilles",
+                category: "Produits Fragiles",
+                dimensions: "38 x 29 x 32 cm",
+                defaultDims: { l: 38, w: 29, h: 32 },
+                defaultColorId: "kraft",
+                price: 1150,
+                minQty: MIN_CARTON_QTY,
+                description: "Caisse complète avec grille intérieure intégrée pour bouteilles, jus, vins et flacons fragiles.",
+                art: "bottle_box",
+                presets: [
+                    { label: "6 Bouteilles", l: 28, w: 19, h: 32 },
+                    { label: "12 Bouteilles", l: 38, w: 29, h: 32 },
+                    { label: "12 Magnums", l: 42, w: 32, h: 36 },
+                    { label: "24 Flacons", l: 45, w: 35, h: 28 }
+                ]
+            },
+            {
+                id: "gb-divider-insert",
+                enLabel: "Divider insert",
+                name: "Séparateur / Croisillon Intérieur",
+                category: "Produits Fragiles",
+                dimensions: "36 x 27 x 26 cm",
+                defaultDims: { l: 36, w: 27, h: 26 },
+                defaultColorId: "kraft",
+                price: 450,
+                minQty: MIN_CARTON_QTY,
+                description: "Insert croisillon alvéolaire kraft seul pour cloisonner et protéger des objets fragiles dans vos caisses.",
+                art: "divider_insert",
+                presets: [
+                    { label: "6 Alvéoles", l: 26, w: 18, h: 24 },
+                    { label: "12 Alvéoles", l: 36, w: 27, h: 26 },
+                    { label: "16 Alvéoles", l: 38, w: 38, h: 26 },
+                    { label: "24 Alvéoles", l: 44, w: 34, h: 24 }
+                ]
+            },
+            {
+                id: "gb-rigid-gift-box",
+                enLabel: "Rigid gift box",
+                name: "Boîte Coffret Cadeau Rigide",
+                category: "Coffrets Sur-Mesure",
+                dimensions: "25 x 25 x 12 cm",
+                defaultDims: { l: 25, w: 25, h: 12 },
+                defaultColorId: "red",
+                price: 1450,
+                minQty: MIN_CARTON_QTY,
+                description: "Coffret cadeau rigide premium avec fermeture aimantée et finition couleur personnalisée haute précision.",
+                art: "gift_box",
+                presets: [
+                    { label: "Bijoux S", l: 18, w: 18, h: 8 },
+                    { label: "Standard M", l: 25, w: 25, h: 12 },
+                    { label: "Textile L", l: 35, w: 28, h: 14 },
+                    { label: "Prestige XL", l: 42, w: 34, h: 16 }
+                ]
+            },
+            {
+                id: "gb-export-pallet-box",
+                enLabel: "Export pallet box",
+                name: "Caisse-Palette Industrielle Export",
+                category: "Expédition & Export",
+                dimensions: "120 x 80 x 85 cm",
+                defaultDims: { l: 120, w: 80, h: 85 },
+                defaultColorId: "kraft",
+                price: 4500,
+                minQty: MIN_CARTON_QTY,
+                description: "Conteneur industriel grande capacité monté sur palette bois avec couvercle coiffe pour le fret et l'export.",
+                art: "pallet_box",
+                presets: [
+                    { label: "Demi-Palette", l: 80, w: 60, h: 70 },
+                    { label: "Euro-Palette", l: 120, w: 80, h: 85 },
+                    { label: "Export ISO", l: 120, w: 100, h: 95 },
+                    { label: "Maxi-Fret", l: 120, w: 100, h: 115 }
+                ]
+            }
+        ];
+
+        // Le panier est une liste d'articles (permettant plusieurs personnalisations d'un même modèle)
+        let cartItems = [];
+        let draftQuantities = {};
+        let activeCategory = "Tous";
+        let selectedOperator = "momo";
+        let latestReceiptData = null;
+
+        // État courant de la modale de personnalisation
+        let studioState = {
+            productId: null,
+            colorId: "kraft",
+            l: 40,
+            w: 30,
+            h: 20,
+            brandText: "GREEN BOX",
+            qty: MIN_CARTON_QTY,
+            lastImageDataUrl: ""
+        };
+
+        function sanitizeQty(val) {
+            const parsed = parseInt(val, 10);
+            if (isNaN(parsed) || parsed < MIN_CARTON_QTY) {
+                return MIN_CARTON_QTY;
+            }
+            return parsed;
+        }
+
+        function formatFCFA(amount) {
+            const num = Math.round(Number(amount) || 0);
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " FCFA";
+        }
+
+        function showToast(message, type) {
+            try {
+                const container = document.getElementById("toastContainer");
+                if (!container) return;
+
+                const toast = document.createElement("div");
+                const tone = type === "warning" ? "toast-warning" : (type === "error" ? "toast-error" : "toast-success");
+                toast.className = "toast-msg " + tone;
+
+                const dot = document.createElement("span");
+                dot.className = "toast-dot";
+
+                const text = document.createElement("span");
+                text.textContent = message;
+
+                toast.appendChild(dot);
+                toast.appendChild(text);
+                container.appendChild(toast);
+
+                setTimeout(function () {
+                    if (toast.parentNode) {
+                        toast.parentNode.removeChild(toast);
+                    }
+                }, 3200);
+            } catch (err) {
+                console.error("Toast error:", err);
+            }
+        }
+
+        function loadCart() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_CART);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) {
+                        cartItems = parsed.filter(function (item) {
+                            return item && item.productId && CARTON_CATALOG.some(function (p) { return p.id === item.productId; });
+                        }).map(function (item) {
+                            item.qty = sanitizeQty(item.qty);
+                            return item;
+                        });
+                    }
+                }
+                saveCart();
+            } catch (err) {
+                console.error("Cart load error:", err);
+                cartItems = [];
+            }
+
+            CARTON_CATALOG.forEach(function (product) {
+                draftQuantities[product.id] = MIN_CARTON_QTY;
+            });
+        }
+
+        function saveCart() {
+            try {
+                const serializable = cartItems.map(function (item) {
+                    return {
+                        lineId: item.lineId,
+                        productId: item.productId,
+                        name: item.name,
+                        colorName: item.colorName,
+                        colorId: item.colorId,
+                        dimensions: item.dimensions,
+                        brandText: item.brandText,
+                        unitPrice: item.unitPrice,
+                        qty: item.qty,
+                        isCustom: item.isCustom
+                    };
+                });
+                localStorage.setItem(STORAGE_KEY_CART, JSON.stringify(serializable));
+            } catch (err) {
+                console.error("Cart save error:", err);
+            }
+        }
+
+        function getCartSummary() {
+            let totalAmount = 0;
+            let totalUnits = 0;
+
+            const enrichedItems = cartItems.map(function (item) {
+                const qty = sanitizeQty(item.qty);
+                const subtotal = item.unitPrice * qty;
+                totalAmount += subtotal;
+                totalUnits += qty;
+                return Object.assign({}, item, { qty: qty, subtotal: subtotal });
+            });
+
+            return {
+                items: enrichedItems,
+                totalAmount: totalAmount,
+                totalUnits: totalUnits,
+                distinctCount: enrichedItems.length
+            };
+        }
+
+        /* =====================================================================
+           ILLUSTRATIONS SVG FIDÈLES AUX 8 GAMMES DE L'IMAGE FOURNIE
+           ===================================================================== */
+        function getBoxSvg(artType) {
+            if (artType === "fresh") {
+                // 1. Fresh produce box (Caisse ventilée fruits & légumes avec trous ronds)
+                return '<svg class="box-art" viewBox="0 0 150 130" fill="none" aria-hidden="true">' +
+                    '<path d="M22 54L62 36L130 52L92 72L22 54Z" fill="#e8dbc5" stroke="#68442c" stroke-width="2.4" stroke-linejoin="round"/>' +
+                    '<path d="M22 54L92 72V114L22 95V54Z" fill="#cfa472" stroke="#68442c" stroke-width="2.4" stroke-linejoin="round"/>' +
+                    '<path d="M92 72L130 52V94L92 114V72Z" fill="#b4834e" stroke="#68442c" stroke-width="2.4" stroke-linejoin="round"/>' +
+                    '<circle cx="40" cy="78" r="4.5" fill="#2d1d12"/>' +
+                    '<circle cx="57" cy="83" r="4.5" fill="#2d1d12"/>' +
+                    '<circle cx="74" cy="88" r="4.5" fill="#2d1d12"/>' +
+                    '<rect x="103" y="68" width="16" height="6" rx="3" transform="rotate(-24 103 68)" fill="#2d1d12"/>' +
+                    '<circle cx="58" cy="44" r="10" fill="#10b981"/><circle cx="75" cy="41" r="11" fill="#059669"/><circle cx="91" cy="47" r="9" fill="#ef4444"/><circle cx="46" cy="48" r="8" fill="#f59e0b"/>' +
+                '</svg>';
+            }
+            if (artType === "wax") {
+                // 2. Wax-coated box (Carton ciré marron foncé Water-Resistant)
+                return '<svg class="box-art" viewBox="0 0 150 130" fill="none" aria-hidden="true">' +
+                    '<path d="M75 20L130 44L75 68L20 44L75 20Z" fill="#b78349" stroke="#563927" stroke-width="2.4" stroke-linejoin="round"/>' +
+                    '<path d="M20 44L75 68V114L20 90V44Z" fill="#9c6b3d" stroke="#563927" stroke-width="2.4" stroke-linejoin="round"/>' +
+                    '<path d="M75 68L130 44V90L75 114V68Z" fill="#82552d" stroke="#563927" stroke-width="2.4" stroke-linejoin="round"/>' +
+                    '<path d="M47 32L102 56" stroke="#ffffff" stroke-width="6" stroke-opacity="0.82"/>' +
+                    '<path d="M102 56V70" stroke="#ffffff" stroke-width="6" stroke-opacity="0.82"/>' +
+                    '<path d="M40 72C40 72 36 78 36 81C36 83.2 37.8 85 40 85C42.2 85 44 83.2 44 81C44 78 40 72 40 72Z" fill="#bae6fd" stroke="#0284c7" stroke-width="1.2"/>' +
+                    '<path d="M58 84C58 84 55 89 55 91.5C55 93.2 56.3 94.5 58 94.5C59.7 94.5 61 93.2 61 91.5C61 89 58 84 58 84Z" fill="#bae6fd" stroke="#0284c7" stroke-width="1.2"/>' +
+                '</svg>';
+            }
+            if (artType === "compact_insulated") {
+                // 3. Compact insulated box (Boîte compacte ouverte avec doublure alu argentée)
+                return '<svg class="box-art" viewBox="0 0 150 130" fill="none" aria-hidden="true">' +
+                    '<path d="M38 46L75 30L112 46V102L75 118L38 102V46Z" fill="#e5b98a" stroke="#7f5332" stroke-width="2.4" stroke-linejoin="round"/>' +
+                    '<path d="M38 46L75 30L112 46L75 62L38 46Z" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>' +
+                    '<path d="M38 46L75 62V118L38 102V46Z" fill="#dfae7c" stroke="#7f5332" stroke-width="2.4"/>' +
+                    '<path d="M75 62L112 46V102L75 118V62Z" fill="#c79360" stroke="#7f5332" stroke-width="2.4"/>' +
+                    '<path d="M44 46L75 33L106 46L75 59L44 46Z" fill="#f1f5f9"/>' +
+                '</svg>';
+            }
+            if (artType === "shipping_insulated") {
+                // 4. Insulated shipping box (Caisse d'expédition avec rabats matelassés ouverts)
+                return '<svg class="box-art" viewBox="0 0 150 130" fill="none" aria-hidden="true">' +
+                    '<path d="M40 56L78 40L116 56V104L78 120L40 104V56Z" fill="#b4834e" stroke="#563927" stroke-width="2.4"/>' +
+                    '<path d="M40 56L78 40L116 56L78 72L40 56Z" fill="#94a3b8" stroke="#475569" stroke-width="2"/>' +
+                    '<path d="M78 40L78 14L116 30V56L78 40Z" fill="#e2e8f0" stroke="#64748b" stroke-width="2" stroke-linejoin="round"/>' +
+                    '<path d="M40 56L16 68L54 84L78 72L40 56Z" fill="#f8fafc" stroke="#64748b" stroke-width="2" stroke-linejoin="round"/>' +
+                    '<path d="M78 72V120" stroke="#563927" stroke-width="2.4"/>' +
+                '</svg>';
+            }
+            if (artType === "bottle_box") {
+                // 5. Bottle divider box (Caisse complète ouverte avec croisillons bouteilles intégrés)
+                return '<svg class="box-art" viewBox="0 0 150 130" fill="none" aria-hidden="true">' +
+                    '<path d="M30 50L75 30L120 50V98L75 118L30 98V50Z" fill="#cfa472" stroke="#68442c" stroke-width="2.4" stroke-linejoin="round"/>' +
+                    '<path d="M30 50L75 30L120 50L75 70L30 50Z" fill="#7f5332" stroke="#68442c" stroke-width="2"/>' +
+                    '<path d="M45 43L90 63M60 37L105 57M45 57L90 37M60 63L105 43" stroke="#f5efe4" stroke-width="2.2"/>' +
+                    '<path d="M30 50L14 38L58 18L75 30" fill="#e8dbc5" stroke="#68442c" stroke-width="2"/>' +
+                    '<path d="M120 50L136 38L92 18L75 30" fill="#e8dbc5" stroke="#68442c" stroke-width="2"/>' +
+                '</svg>';
+            }
+            if (artType === "divider_insert") {
+                // 6. Divider insert (Croisillon alvéolaire kraft seul sans caisse extérieure)
+                return '<svg class="box-art" viewBox="0 0 150 130" fill="none" aria-hidden="true">' +
+                    '<path d="M36 48L76 32L114 48V92L76 108L36 92V48Z" fill="#b4834e" stroke="#563927" stroke-width="2.2" stroke-linejoin="round"/>' +
+                    '<path d="M36 48L76 32L114 48L76 64L36 48Z" fill="#68442c"/>' +
+                    '<path d="M49 43L89 59M62 38L102 54M49 54L89 38M62 59L102 43" stroke="#f5efe4" stroke-width="2.6"/>' +
+                    '<path d="M49 54V97M62 59V102M89 59V102M102 54V97" stroke="#563927" stroke-width="1.8"/>' +
+                    '<path d="M76 64V108" stroke="#563927" stroke-width="2.4"/>' +
+                '</svg>';
+            }
+            if (artType === "gift_box") {
+                // 7. Rigid gift box (Coffret cadeau rigide rouge & noir aimanté)
+                return '<svg class="box-art" viewBox="0 0 150 130" fill="none" aria-hidden="true">' +
+                    '<path d="M36 60L75 44L114 60V104L75 120L36 104V60Z" fill="#27272a" stroke="#18181b" stroke-width="2"/>' +
+                    '<path d="M36 60L75 44L114 60L75 76L36 60Z" fill="#09090b"/>' +
+                    '<path d="M36 60L24 22L66 10L75 44L36 60Z" fill="#ef4444" stroke="#991b1b" stroke-width="2" stroke-linejoin="round"/>' +
+                    '<path d="M36 92L75 108L114 92V104L75 120L36 104V92Z" fill="#dc2626"/>' +
+                    '<path d="M46 84L65 92" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>' +
+                '</svg>';
+            }
+            // 8. Export pallet box (Caisse-Palette Industrielle Export avec couvercle coiffe)
+            return '<svg class="box-art" viewBox="0 0 150 130" fill="none" aria-hidden="true">' +
+                '<path d="M24 92L75 112L126 92V102L75 122L24 102V92Z" fill="#d97706" stroke="#78350f" stroke-width="2"/>' +
+                '<rect x="30" y="103" width="12" height="8" fill="#92400e"/><rect x="69" y="114" width="12" height="8" fill="#92400e"/><rect x="108" y="103" width="12" height="8" fill="#92400e"/>' +
+                '<path d="M26 46L75 66V106L26 86V46Z" fill="#cfa472" stroke="#68442c" stroke-width="2.4"/>' +
+                '<path d="M75 66L124 46V86L75 106V66Z" fill="#b4834e" stroke="#68442c" stroke-width="2.4"/>' +
+                '<path d="M20 38L72 18L128 36L76 56L20 38Z" fill="#e8dbc5" stroke="#68442c" stroke-width="2.4" stroke-linejoin="round"/>' +
+                '<rect x="36" y="60" width="10" height="14" stroke="#2d1d12" stroke-width="1.5"/>' +
+            '</svg>';
+        }
+
+        function renderCategories() {
+            const tabsEl = document.getElementById("categoryTabs");
+            if (!tabsEl) return;
+
+            const cats = ["Tous"];
+            CARTON_CATALOG.forEach(function (p) {
+                if (cats.indexOf(p.category) === -1) {
+                    cats.push(p.category);
+                }
+            });
+
+            tabsEl.innerHTML = cats.map(function (cat) {
+                const activeClass = activeCategory === cat ? "cat-tab active" : "cat-tab";
+                const safeCat = cat.replace(/'/g, "\\'");
+                return '<button type="button" onclick="selectCategory(\'' + safeCat + '\')" class="' + activeClass + '">' + cat + '</button>';
+            }).join("");
+        }
+
+        function selectCategory(cat) {
+            activeCategory = cat;
+            renderCategories();
+            renderCatalog();
+        }
+
+        function resetCatalogFilters() {
+            const searchEl = document.getElementById("searchInput");
+            if (searchEl) searchEl.value = "";
+            activeCategory = "Tous";
+            renderCategories();
+            renderCatalog();
+        }
+
+        function renderCatalog() {
+            const gridEl = document.getElementById("productGrid");
+            const emptyEl = document.getElementById("emptyCatalogState");
+            const searchEl = document.getElementById("searchInput");
+            if (!gridEl || !emptyEl) return;
+
+            const query = ((searchEl && searchEl.value) || "").trim().toLowerCase();
+
+            const filtered = CARTON_CATALOG.filter(function (p) {
+                const matchCat = activeCategory === "Tous" || p.category === activeCategory;
+                const matchQuery = !query ||
+                    p.name.toLowerCase().indexOf(query) !== -1 ||
+                    p.enLabel.toLowerCase().indexOf(query) !== -1 ||
+                    p.category.toLowerCase().indexOf(query) !== -1 ||
+                    p.dimensions.toLowerCase().indexOf(query) !== -1 ||
+                    p.description.toLowerCase().indexOf(query) !== -1;
+                return matchCat && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+                gridEl.innerHTML = "";
+                emptyEl.classList.remove("hidden");
+                return;
+            }
+
+            emptyEl.classList.add("hidden");
+
+            gridEl.innerHTML = filtered.map(function (product) {
+                const qty = sanitizeQty(draftQuantities[product.id]);
+                const subtotal = qty * product.price;
+
+                return (
+                    '<article class="product-card">' +
+                        '<div class="product-visual-wrap" onclick="openCustomizerModal(\'' + product.id + '\')" title="Cliquez pour personnaliser la couleur et les dimensions">' +
+                            getBoxSvg(product.art) +
+                            '<span class="badge-category">' + product.category + '</span>' +
+                            '<span class="badge-custom-pill">' +
+                                '<svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 0 0-5.78 1.128 2.25 2.25 0 0 1-2.4 2.245 4.5 4.5 0 0 0 8.4-2.245c0-.399-.078-.78-.22-1.128Zm0 0a15.998 15.998 0 0 0 3.388-1.62m-5.043-.025a15.994 15.994 0 0 1 1.622-3.395m3.42 3.42a15.995 15.995 0 0 0 4.764-4.648l3.876-5.814a1.151 1.151 0 0 0-1.597-1.597L14.146 6.32a15.996 15.996 0 0 0-4.649 4.763m3.42 3.42a6.776 6.776 0 0 0-3.42-3.42"/></svg>' +
+                                '<span>Sur-mesure</span>' +
+                            '</span>' +
+                            '<span class="badge-en-ref">' + product.enLabel + '</span>' +
+                            '<span class="badge-min-qty">Min : 5 pcs</span>' +
+                        '</div>' +
+                        '<div class="product-body">' +
+                            '<div>' +
+                                '<h3 class="product-title" onclick="openCustomizerModal(\'' + product.id + '\')">' + product.name + '</h3>' +
+                                '<p class="product-dims">' +
+                                    '<svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"/></svg>' +
+                                    '<span>Dim. std : ' + product.dimensions + '</span>' +
+                                '</p>' +
+                                '<p class="product-desc">' + product.description + '</p>' +
+                            '</div>' +
+                            '<div class="product-pricing-box">' +
+                                '<div class="price-row">' +
+                                    '<div>' +
+                                        '<span class="price-label">À partir de</span>' +
+                                        '<span class="unit-price-val">' + formatFCFA(product.price) + '</span>' +
+                                    '</div>' +
+                                    '<div class="text-right">' +
+                                        '<span id="card-sub-label-' + product.id + '" class="price-label">Total (' + qty + ' pcs)</span>' +
+                                        '<span id="card-subtotal-' + product.id + '" class="subtotal-val">' + formatFCFA(subtotal) + '</span>' +
+                                    '</div>' +
+                                '</div>' +
+                                '<button type="button" onclick="openCustomizerModal(\'' + product.id + '\')" class="customize-open-btn">' +
+                                    '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 0 0-5.78 1.128 2.25 2.25 0 0 1-2.4 2.245 4.5 4.5 0 0 0 8.4-2.245c0-.399-.078-.78-.22-1.128Zm0 0a15.998 15.998 0 0 0 3.388-1.62m-5.043-.025a15.994 15.994 0 0 1 1.622-3.395m3.42 3.42a15.995 15.995 0 0 0 4.764-4.648l3.876-5.814a1.151 1.151 0 0 0-1.597-1.597L14.146 6.32a15.996 15.996 0 0 0-4.649 4.763m3.42 3.42a6.776 6.776 0 0 0-3.42-3.42"/></svg>' +
+                                    '<span>Couleur, dimensions &amp; 3D</span>' +
+                                '</button>' +
+                                '<div class="qty-action-row">' +
+                                    '<div class="stepper">' +
+                                        '<button type="button" onclick="changeCardQty(\'' + product.id + '\', -1)" class="stepper-btn" aria-label="Diminuer la quantité">−</button>' +
+                                        '<input type="number" id="card-qty-' + product.id + '" value="' + qty + '" min="5" onchange="setCardQty(\'' + product.id + '\', this.value)" class="stepper-input" aria-label="Quantité pour ' + product.name + '">' +
+                                        '<button type="button" onclick="changeCardQty(\'' + product.id + '\', 1)" class="stepper-btn" aria-label="Augmenter la quantité">+</button>' +
+                                    '</div>' +
+                                    '<button type="button" onclick="addStandardProductToCart(\'' + product.id + '\')" class="add-cart-btn">' +
+                                        '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>' +
+                                        '<span>Ajouter</span>' +
+                                    '</button>' +
+                                '</div>' +
+                            '</div>' +
+                        '</div>' +
+                    '</article>'
+                );
+            }).join("");
+        }
+
+        function refreshCardSubtotal(productId) {
+            const product = CARTON_CATALOG.find(function (p) { return p.id === productId; });
+            if (!product) return;
+            const qty = sanitizeQty(draftQuantities[productId]);
+            const inputEl = document.getElementById("card-qty-" + productId);
+            const subEl = document.getElementById("card-subtotal-" + productId);
+            const labelEl = document.getElementById("card-sub-label-" + productId);
+            if (inputEl) inputEl.value = qty;
+            if (subEl) subEl.textContent = formatFCFA(qty * product.price);
+            if (labelEl) labelEl.textContent = "Total (" + qty + " pcs)";
+        }
+
+        function changeCardQty(productId, delta) {
+            const current = sanitizeQty(draftQuantities[productId]);
+            const next = current + delta;
+            if (next < MIN_CARTON_QTY) {
+                showToast("La quantité minimale est de 5 unités pour tout type de carton.", "warning");
+                draftQuantities[productId] = MIN_CARTON_QTY;
+            } else {
+                draftQuantities[productId] = next;
+            }
+            refreshCardSubtotal(productId);
+        }
+
+        function setCardQty(productId, rawVal) {
+            const parsed = parseInt(rawVal, 10);
+            if (isNaN(parsed) || parsed < MIN_CARTON_QTY) {
+                showToast("Minimum 5 unités exigé pour tous les cartons.", "warning");
+                draftQuantities[productId] = MIN_CARTON_QTY;
+            } else {
+                draftQuantities[productId] = parsed;
+            }
+            refreshCardSubtotal(productId);
+        }
+
+        /* =====================================================================
+           STUDIO DE PERSONNALISATION (MODALE + RENDU CANVAS 3D POUR LES 8 GAMMES)
+           ===================================================================== */
+        function openCustomizerModal(productId) {
+            const product = CARTON_CATALOG.find(function (p) { return p.id === productId; });
+            if (!product) return;
+
+            studioState.productId = product.id;
+            studioState.colorId = product.defaultColorId || "kraft";
+            studioState.l = product.defaultDims.l;
+            studioState.w = product.defaultDims.w;
+            studioState.h = product.defaultDims.h;
+            studioState.brandText = "GREEN BOX";
+            studioState.qty = sanitizeQty(draftQuantities[product.id]);
+
+            const titleEl = document.getElementById("customModalTitle");
+            const subEl = document.getElementById("customModalSubtitle");
+            const lInput = document.getElementById("dimLengthInput");
+            const wInput = document.getElementById("dimWidthInput");
+            const hInput = document.getElementById("dimHeightInput");
+            const brandInput = document.getElementById("customBrandTextInput");
+            const qtyInput = document.getElementById("studioQtyInput");
+
+            if (titleEl) titleEl.textContent = "Personnaliser : " + product.name;
+            if (subEl) subEl.textContent = product.category + " (" + product.enLabel + ") • Couleur, dimensions et rendu 3D";
+            if (lInput) lInput.value = studioState.l;
+            if (wInput) wInput.value = studioState.w;
+            if (hInput) hInput.value = studioState.h;
+            if (brandInput) brandInput.value = studioState.brandText;
+            if (qtyInput) qtyInput.value = studioState.qty;
+
+            renderColorSwatches();
+            renderSizePresets(product);
+            updateStudioPricingAndSummary();
+
+            const backdrop = document.getElementById("customizerModalBackdrop");
+            if (backdrop) backdrop.classList.remove("hidden");
+
+            triggerCustomRenderGeneration(false);
+        }
+
+        function closeCustomizerModal() {
+            const backdrop = document.getElementById("customizerModalBackdrop");
+            if (backdrop) backdrop.classList.add("hidden");
+        }
+
+        function handleBackdropModalClick(event) {
+            if (event.target && event.target.id === "customizerModalBackdrop") {
+                closeCustomizerModal();
+            }
+        }
+
+        function renderColorSwatches() {
+            const grid = document.getElementById("colorSwatchesGrid");
+            const label = document.getElementById("selectedColorNameLabel");
+            if (!grid) return;
+
+            const activeColor = COLOR_PALETTE.find(function (c) { return c.id === studioState.colorId; }) || COLOR_PALETTE[0];
+            if (label) label.textContent = activeColor.name;
+
+            grid.innerHTML = COLOR_PALETTE.map(function (c) {
+                const isActive = c.id === studioState.colorId ? "color-swatch-btn active" : "color-swatch-btn";
+                return (
+                    '<button type="button" onclick="selectStudioColor(\'' + c.id + '\')" class="' + isActive + '">' +
+                        '<span class="swatch-circle" style="background-color:' + c.left + ';"></span>' +
+                        '<span>' + c.name + '</span>' +
+                    '</button>'
+                );
+            }).join("");
+        }
+
+        function selectStudioColor(colorId) {
+            studioState.colorId = colorId;
+            renderColorSwatches();
+            updateStudioPricingAndSummary();
+            triggerCustomRenderGeneration(false);
+        }
+
+        function renderSizePresets(product) {
+            const grid = document.getElementById("sizePresetsGrid");
+            if (!grid || !product.presets) return;
+
+            grid.innerHTML = product.presets.map(function (preset) {
+                const isSelected = (Number(studioState.l) === preset.l && Number(studioState.w) === preset.w && Number(studioState.h) === preset.h);
+                const cls = isSelected ? "size-preset-btn active" : "size-preset-btn";
+                return (
+                    '<button type="button" onclick="applyStudioPreset(' + preset.l + ',' + preset.w + ',' + preset.h + ')" class="' + cls + '">' +
+                        '<span class="preset-tag">' + preset.label + '</span>' +
+                        '<span class="preset-dim">' + preset.l + '×' + preset.w + '×' + preset.h + ' cm</span>' +
+                    '</button>'
+                );
+            }).join("");
+        }
+
+        function applyStudioPreset(l, w, h) {
+            studioState.l = l;
+            studioState.w = w;
+            studioState.h = h;
+
+            const lInput = document.getElementById("dimLengthInput");
+            const wInput = document.getElementById("dimWidthInput");
+            const hInput = document.getElementById("dimHeightInput");
+            if (lInput) lInput.value = l;
+            if (wInput) wInput.value = w;
+            if (hInput) hInput.value = h;
+
+            const product = CARTON_CATALOG.find(function (p) { return p.id === studioState.productId; });
+            if (product) renderSizePresets(product);
+
+            updateStudioPricingAndSummary();
+            triggerCustomRenderGeneration(false);
+        }
+
+        function onCustomDimensionInput() {
+            const lVal = parseInt(document.getElementById("dimLengthInput").value, 10);
+            const wVal = parseInt(document.getElementById("dimWidthInput").value, 10);
+            const hVal = parseInt(document.getElementById("dimHeightInput").value, 10);
+
+            studioState.l = (!isNaN(lVal) && lVal >= 5) ? Math.min(lVal, 250) : 10;
+            studioState.w = (!isNaN(wVal) && wVal >= 5) ? Math.min(wVal, 250) : 10;
+            studioState.h = (!isNaN(hVal) && hVal >= 5) ? Math.min(hVal, 250) : 5;
+
+            const product = CARTON_CATALOG.find(function (p) { return p.id === studioState.productId; });
+            if (product) renderSizePresets(product);
+
+            updateStudioPricingAndSummary();
+        }
+
+        function onCustomTextInput() {
+            const input = document.getElementById("customBrandTextInput");
+            studioState.brandText = input ? input.value : "";
+            updateStudioPricingAndSummary();
+        }
+
+        function calculateCustomizedUnitPrice(product) {
+            if (!product) return 0;
+            const defaultVol = product.defaultDims.l * product.defaultDims.w * product.defaultDims.h;
+            const currentVol = studioState.l * studioState.w * studioState.h;
+            const ratio = Math.max(0.75, Math.min(2.6, currentVol / Math.max(1, defaultVol)));
+            const colorSurcharge = studioState.colorId === "kraft" ? 0 : 75;
+            const rawPrice = (product.price * (0.45 + 0.55 * ratio)) + colorSurcharge;
+            return Math.ceil(rawPrice / 25) * 25;
+        }
+
+        function updateStudioPricingAndSummary() {
+            const product = CARTON_CATALOG.find(function (p) { return p.id === studioState.productId; });
+            if (!product) return;
+
+            const activeColor = COLOR_PALETTE.find(function (c) { return c.id === studioState.colorId; }) || COLOR_PALETTE[0];
+            const unitPrice = calculateCustomizedUnitPrice(product);
+            const qty = sanitizeQty(studioState.qty);
+            const total = unitPrice * qty;
+
+            const summaryEl = document.getElementById("studioConfigSummaryText");
+            const unitEl = document.getElementById("studioUnitPriceText");
+            const totalLabelEl = document.getElementById("studioTotalLabelText");
+            const totalEl = document.getElementById("studioTotalPriceText");
+
+            if (summaryEl) {
+                summaryEl.textContent = activeColor.name + " • " + studioState.l + " × " + studioState.w + " × " + studioState.h + " cm";
+            }
+            if (unitEl) unitEl.textContent = formatFCFA(unitPrice);
+            if (totalLabelEl) totalLabelEl.textContent = "Total (" + qty + " unités)";
+            if (totalEl) totalEl.textContent = formatFCFA(total);
+        }
+
+        function changeStudioQty(delta) {
+            const next = sanitizeQty(studioState.qty) + delta;
+            if (next < MIN_CARTON_QTY) {
+                showToast("La quantité minimale est de 5 unités.", "warning");
+                studioState.qty = MIN_CARTON_QTY;
+            } else {
+                studioState.qty = next;
+            }
+            const qtyInput = document.getElementById("studioQtyInput");
+            if (qtyInput) qtyInput.value = studioState.qty;
+            updateStudioPricingAndSummary();
+        }
+
+        function setStudioQty(val) {
+            const parsed = parseInt(val, 10);
+            if (isNaN(parsed) || parsed < MIN_CARTON_QTY) {
+                showToast("Minimum 5 unités exigé pour tous les cartons.", "warning");
+                studioState.qty = MIN_CARTON_QTY;
+            } else {
+                studioState.qty = parsed;
+            }
+            const qtyInput = document.getElementById("studioQtyInput");
+            if (qtyInput) qtyInput.value = studioState.qty;
+            updateStudioPricingAndSummary();
+        }
+
+        /* =====================================================================
+           MOTEUR DE RENDU GRAPHIQUE 3D ISOMÉTRIQUE SUR CANVAS HTML5 (8 GAMMES)
+           ===================================================================== */
+        function triggerCustomRenderGeneration(showFeedbackToast) {
+            const overlay = document.getElementById("studioRenderingOverlay");
+            if (overlay && showFeedbackToast) {
+                overlay.classList.remove("hidden");
+            }
+
+            setTimeout(function () {
+                drawCustomizedCartonOnCanvas();
+                if (overlay) overlay.classList.add("hidden");
+                if (showFeedbackToast) {
+                    showToast("Image personnalisée générée avec succès !", "success");
+                }
+            }, showFeedbackToast ? 260 : 10);
+        }
+
+        function drawCustomizedCartonOnCanvas() {
+            const canvas = document.getElementById("customPreviewCanvas");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+            const W = canvas.width;
+            const H = canvas.height;
+
+            const product = CARTON_CATALOG.find(function (p) { return p.id === studioState.productId; }) || CARTON_CATALOG[0];
+            const color = COLOR_PALETTE.find(function (c) { return c.id === studioState.colorId; }) || COLOR_PALETTE[0];
+            const brand = (studioState.brandText || "").trim() || "GREEN BOX";
+
+            // 1. Fond studio dégradé doux + grille technique légère
+            const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+            bgGrad.addColorStop(0, "#ffffff");
+            bgGrad.addColorStop(1, "#f4efe6");
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, W, H);
+
+            ctx.strokeStyle = "rgba(104, 68, 44, 0.06)";
+            ctx.lineWidth = 1;
+            for (let gx = 40; gx < W; gx += 40) {
+                ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+            }
+            for (let gy = 40; gy < H; gy += 40) {
+                ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+            }
+
+            // 2. Calcul des proportions 3D isométriques dynamiques basées sur L, W, H
+            const maxDim = Math.max(studioState.l, studioState.w, studioState.h, 1);
+            const normL = 0.55 + 0.45 * (studioState.l / maxDim);
+            const normW = 0.55 + 0.45 * (studioState.w / maxDim);
+            const normH = 0.50 + 0.50 * (studioState.h / maxDim);
+
+            const scaleL = 210 * normL;
+            const scaleW = 175 * normW;
+            const scaleH = 185 * normH;
+
+            const cosA = Math.cos(Math.PI / 6);
+            const sinA = Math.sin(Math.PI / 6);
+
+            const cx = W * 0.48;
+            const cy = H * 0.78;
+
+            const pBottomFront = { x: cx, y: cy };
+            const pBottomLeft  = { x: cx - scaleL * cosA, y: cy - scaleL * sinA };
+            const pBottomRight = { x: cx + scaleW * cosA, y: cy - scaleW * sinA };
+
+            const pTopFront = { x: cx, y: cy - scaleH };
+            const pTopLeft  = { x: pBottomLeft.x, y: pBottomLeft.y - scaleH };
+            const pTopRight = { x: pBottomRight.x, y: pBottomRight.y - scaleH };
+            const pTopBack  = { x: cx + (scaleW - scaleL) * cosA, y: pTopFront.y - (scaleL + scaleW) * sinA };
+
+            // Ombre portée réaliste au sol
+            ctx.save();
+            ctx.fillStyle = "rgba(28, 25, 23, 0.14)";
+            ctx.beginPath();
+            ctx.moveTo(pBottomFront.x, pBottomFront.y + 8);
+            ctx.lineTo(pBottomLeft.x - 14, pBottomLeft.y + 6);
+            ctx.lineTo(pTopBack.x, pBottomLeft.y - scaleW * sinA + 4);
+            ctx.lineTo(pBottomRight.x + 16, pBottomRight.y + 6);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+
+            // Si Caisse-Palette Export : dessiner la palette en bois sous le carton
+            if (product.art === "pallet_box") {
+                drawWoodenPallet(ctx, pBottomFront, pBottomLeft, pBottomRight);
+            }
+
+            // Cas spécifique 6 : Séparateur / Croisillon Intérieur seul (Divider insert)
+            if (product.art === "divider_insert") {
+                drawStandaloneDividerInsert(ctx, pBottomFront, pBottomLeft, pBottomRight, pTopFront, pTopLeft, pTopRight, pTopBack, color, scaleH);
+            } else {
+                // 3. Dessin des faces principales des 7 autres boîtes
+                // Face gauche (Longueur)
+                ctx.beginPath();
+                ctx.moveTo(pBottomFront.x, pBottomFront.y);
+                ctx.lineTo(pBottomLeft.x, pBottomLeft.y);
+                ctx.lineTo(pTopLeft.x, pTopLeft.y);
+                ctx.lineTo(pTopFront.x, pTopFront.y);
+                ctx.closePath();
+                ctx.fillStyle = color.left;
+                ctx.fill();
+                ctx.strokeStyle = color.stroke;
+                ctx.lineWidth = 2.5;
+                ctx.stroke();
+
+                // Face droite (Largeur)
+                ctx.beginPath();
+                ctx.moveTo(pBottomFront.x, pBottomFront.y);
+                ctx.lineTo(pBottomRight.x, pBottomRight.y);
+                ctx.lineTo(pTopRight.x, pTopRight.y);
+                ctx.lineTo(pTopFront.x, pTopFront.y);
+                ctx.closePath();
+                ctx.fillStyle = color.right;
+                ctx.fill();
+                ctx.stroke();
+
+                // Face supérieure (Dessus / Intérieur selon le modèle)
+                ctx.beginPath();
+                ctx.moveTo(pTopFront.x, pTopFront.y);
+                ctx.lineTo(pTopLeft.x, pTopLeft.y);
+                ctx.lineTo(pTopBack.x, pTopBack.y);
+                ctx.lineTo(pTopRight.x, pTopRight.y);
+                ctx.closePath();
+
+                if (product.art === "compact_insulated" || product.art === "shipping_insulated") {
+                    const aluGrad = ctx.createLinearGradient(pTopLeft.x, pTopBack.y, pTopRight.x, pTopFront.y);
+                    aluGrad.addColorStop(0, "#e2e8f0");
+                    aluGrad.addColorStop(0.5, "#94a3b8");
+                    aluGrad.addColorStop(1, "#cbd5e1");
+                    ctx.fillStyle = aluGrad;
+                } else if (product.art === "bottle_box") {
+                    ctx.fillStyle = "#5c3d24";
+                } else if (product.art === "gift_box") {
+                    ctx.fillStyle = "#18181b";
+                } else {
+                    ctx.fillStyle = color.top;
+                }
+                ctx.fill();
+                ctx.stroke();
+
+                // 4. Détails spécifiques à chacun des modèles
+                if (product.art === "fresh") {
+                    // Trous d'aération circulaires sur la face gauche + poignée découpée à droite
+                    for (let i = 1; i <= 3; i++) {
+                        const t = i / 4;
+                        const hx = pBottomFront.x + (pBottomLeft.x - pBottomFront.x) * t;
+                        const hy = pBottomFront.y + (pBottomLeft.y - pBottomFront.y) * t - scaleH * 0.45;
+                        ctx.beginPath();
+                        ctx.ellipse(hx, hy, 10, 12, 0, 0, Math.PI * 2);
+                        ctx.fillStyle = "#1c1917";
+                        ctx.fill();
+                    }
+                    const rx = (pBottomFront.x + pBottomRight.x) / 2;
+                    const ry = (pBottomFront.y + pBottomRight.y) / 2 - scaleH * 0.68;
+                    ctx.save();
+                    ctx.translate(rx, ry);
+                    ctx.rotate(-Math.PI / 6);
+                    ctx.fillStyle = "#1c1917";
+                    ctx.beginPath();
+                    ctx.roundRect(-24, -7, 48, 14, 7);
+                    ctx.fill();
+                    ctx.restore();
+                } else if (product.art === "wax") {
+                    // Ruban adhésif central + gouttes d'eau déperlantes
+                    ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
+                    ctx.lineWidth = 12;
+                    ctx.beginPath();
+                    ctx.moveTo((pTopLeft.x + pTopBack.x) / 2, (pTopLeft.y + pTopBack.y) / 2);
+                    ctx.lineTo((pTopFront.x + pTopRight.x) / 2, (pTopFront.y + pTopRight.y) / 2);
+                    ctx.stroke();
+
+                    const drops = [
+                        { t: 0.25, h: 0.3, r: 5 }, { t: 0.42, h: 0.22, r: 4 },
+                        { t: 0.65, h: 0.35, r: 6 }, { t: 0.78, h: 0.68, r: 4.5 },
+                        { t: 0.32, h: 0.72, r: 5 }, { t: 0.55, h: 0.78, r: 3.5 }
+                    ];
+                    drops.forEach(function (d) {
+                        const dx = pBottomFront.x + (pBottomLeft.x - pBottomFront.x) * d.t;
+                        const dy = pBottomFront.y + (pBottomLeft.y - pBottomFront.y) * d.t - scaleH * d.h;
+                        ctx.beginPath();
+                        ctx.arc(dx, dy, d.r, 0, Math.PI * 2);
+                        ctx.fillStyle = "rgba(186, 230, 253, 0.85)";
+                        ctx.fill();
+                        ctx.strokeStyle = "#0284c7";
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    });
+                } else if (product.art === "compact_insulated") {
+                    // Bordure intérieure aluminium épaisse sur le haut ouvert
+                    ctx.strokeStyle = "#f8fafc";
+                    ctx.lineWidth = 5;
+                    ctx.beginPath();
+                    ctx.moveTo(pTopFront.x, pTopFront.y + 4);
+                    ctx.lineTo(pTopLeft.x + 6, pTopLeft.y + 4);
+                    ctx.lineTo(pTopBack.x, pTopBack.y + 6);
+                    ctx.lineTo(pTopRight.x - 6, pTopRight.y + 4);
+                    ctx.closePath();
+                    ctx.stroke();
+                } else if (product.art === "shipping_insulated") {
+                    // Grand rabat isolant mousse métallisée arrière + rabat avant ouvert
+                    ctx.beginPath();
+                    ctx.moveTo(pTopLeft.x, pTopLeft.y);
+                    ctx.lineTo(pTopLeft.x, pTopLeft.y - 76);
+                    ctx.lineTo(pTopBack.x, pTopBack.y - 76);
+                    ctx.lineTo(pTopBack.x, pTopBack.y);
+                    ctx.closePath();
+                    ctx.fillStyle = "#e2e8f0";
+                    ctx.fill();
+                    ctx.strokeStyle = "#475569";
+                    ctx.stroke();
+
+                    ctx.beginPath();
+                    ctx.moveTo(pTopFront.x, pTopFront.y);
+                    ctx.lineTo(pTopLeft.x, pTopLeft.y);
+                    ctx.lineTo(pTopLeft.x - 58, pTopLeft.y + 34);
+                    ctx.lineTo(pTopFront.x - 58, pTopFront.y + 34);
+                    ctx.closePath();
+                    ctx.fillStyle = "#f8fafc";
+                    ctx.fill();
+                    ctx.stroke();
+                } else if (product.art === "bottle_box") {
+                    // Grille croisillons 12 alvéoles sur le dessus + rabats ouverts
+                    ctx.strokeStyle = "#e8dbc5";
+                    ctx.lineWidth = 3;
+                    for (let g = 1; g <= 3; g++) {
+                        const f = g / 4;
+                        ctx.beginPath();
+                        ctx.moveTo(pTopFront.x + (pTopLeft.x - pTopFront.x) * f, pTopFront.y + (pTopLeft.y - pTopFront.y) * f);
+                        ctx.lineTo(pTopRight.x + (pTopBack.x - pTopRight.x) * f, pTopRight.y + (pTopBack.y - pTopRight.y) * f);
+                        ctx.stroke();
+                    }
+                    for (let k = 1; k <= 2; k++) {
+                        const f = k / 3;
+                        ctx.beginPath();
+                        ctx.moveTo(pTopFront.x + (pTopRight.x - pTopFront.x) * f, pTopFront.y + (pTopRight.y - pTopFront.y) * f);
+                        ctx.lineTo(pTopLeft.x + (pTopBack.x - pTopLeft.x) * f, pTopLeft.y + (pTopBack.y - pTopLeft.y) * f);
+                        ctx.stroke();
+                    }
+                    ctx.beginPath();
+                    ctx.arc((pTopFront.x + pTopBack.x) / 2, (pTopFront.y + pTopBack.y) / 2 - 6, 11, 0, Math.PI * 2);
+                    ctx.fillStyle = "#10b981";
+                    ctx.fill();
+                    ctx.strokeStyle = "#ffffff";
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                } else if (product.art === "gift_box") {
+                    // Rabat aimanté relevé à gauche
+                    ctx.beginPath();
+                    ctx.moveTo(pTopLeft.x, pTopLeft.y);
+                    ctx.lineTo(pTopLeft.x - 28, pTopLeft.y - 75);
+                    ctx.lineTo(pTopBack.x - 28, pTopBack.y - 75);
+                    ctx.lineTo(pTopBack.x, pTopBack.y);
+                    ctx.closePath();
+                    ctx.fillStyle = color.top;
+                    ctx.fill();
+                    ctx.stroke();
+                } else if (product.art === "pallet_box") {
+                    // Couvercle coiffe
+                    ctx.beginPath();
+                    ctx.moveTo(pTopFront.x, pTopFront.y + 14);
+                    ctx.lineTo(pTopLeft.x - 6, pTopLeft.y + 14);
+                    ctx.lineTo(pTopLeft.x - 6, pTopLeft.y - 4);
+                    ctx.lineTo(pTopFront.x, pTopFront.y - 4);
+                    ctx.closePath();
+                    ctx.fillStyle = color.top;
+                    ctx.fill();
+                    ctx.stroke();
+                }
+
+                // 5. Impression personnalisée du texte / marque en perspective sur la face gauche
+                ctx.save();
+                const faceCenterX = (pBottomFront.x + pTopLeft.x) / 2;
+                const faceCenterY = (pBottomFront.y + pTopLeft.y) / 2;
+                ctx.translate(faceCenterX, faceCenterY);
+                ctx.transform(1, Math.tan(Math.PI / 6), 0, 1, 0, 0);
+
+                ctx.fillStyle = color.text;
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                ctx.font = "800 22px system-ui, sans-serif";
+                ctx.fillText(brand.toUpperCase(), 0, -8);
+
+                ctx.font = "600 12px system-ui, sans-serif";
+                ctx.fillText("EMBALLAGE ÉCOLOGIQUE", 0, 14);
+                ctx.restore();
+            }
+
+            // 6. Cotes et annotations techniques des dimensions (L × W × H)
+            drawDimensionCallouts(ctx, pBottomFront, pBottomLeft, pBottomRight, pTopRight, studioState.l, studioState.w, studioState.h);
+
+            // 7. Cartouche d'identification Green Box en haut à gauche
+            ctx.fillStyle = "rgba(2, 44, 34, 0.92)";
+            ctx.beginPath();
+            ctx.roundRect(22, 20, 385, 62, 12);
+            ctx.fill();
+
+            ctx.fillStyle = "#34d399";
+            ctx.font = "800 12px system-ui, sans-serif";
+            ctx.textAlign = "left";
+            ctx.fillText("APERÇU SUR-MESURE • GREEN BOX", 38, 42);
+
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "700 13.5px system-ui, sans-serif";
+            ctx.fillText(product.name + " (" + color.name + ")", 38, 64);
+
+            try {
+                studioState.lastImageDataUrl = canvas.toDataURL("image/png");
+            } catch (e) {
+                studioState.lastImageDataUrl = "";
+            }
+        }
+
+        // Rendu spécifique 3D pour le Séparateur / Croisillon Intérieur seul (Divider insert)
+        function drawStandaloneDividerInsert(ctx, pBF, pBL, pBR, pTF, pTL, pTR, pTB, color, scaleH) {
+            ctx.lineWidth = 2.4;
+            ctx.strokeStyle = color.stroke;
+
+            // Cloisons internes transversales (3 plans parallèles)
+            for (let i = 0; i <= 3; i++) {
+                const f = i / 3;
+                const b1 = { x: pBF.x + (pBL.x - pBF.x) * f, y: pBF.y + (pBL.y - pBF.y) * f };
+                const b2 = { x: pBR.x + (pTB.x - pBR.x) * f, y: pBR.y + (pTB.y - pBR.y) * f };
+                const t1 = { x: pTF.x + (pTL.x - pTF.x) * f, y: pTF.y + (pTL.y - pTF.y) * f };
+                const t2 = { x: pTR.x + (pTB.x - pTR.x) * f, y: pTR.y + (pTB.y - pTR.y) * f };
+
+                ctx.beginPath();
+                ctx.moveTo(b1.x, b1.y);
+                ctx.lineTo(b2.x, b2.y);
+                ctx.lineTo(t2.x, t2.y);
+                ctx.lineTo(t1.x, t1.y);
+                ctx.closePath();
+                ctx.fillStyle = i === 0 ? color.right : color.top;
+                ctx.fill();
+                ctx.stroke();
+            }
+
+            // Cloisons longitudinales croisées (4 plans parallèles)
+            for (let j = 0; j <= 4; j++) {
+                const g = j / 4;
+                const b1 = { x: pBF.x + (pBR.x - pBF.x) * g, y: pBF.y + (pBR.y - pBF.y) * g };
+                const b2 = { x: pBL.x + (pTB.x - pBL.x) * g, y: pBL.y + (pTB.y - pBL.y) * g };
+                const t1 = { x: pTF.x + (pTR.x - pTF.x) * g, y: pTF.y + (pTR.y - pTF.y) * g };
+                const t2 = { x: pTL.x + (pTB.x - pTL.x) * g, y: pTL.y + (pTB.y - pTL.y) * g };
+
+                ctx.beginPath();
+                ctx.moveTo(b1.x, b1.y);
+                ctx.lineTo(b2.x, b2.y);
+                ctx.lineTo(t2.x, t2.y);
+                ctx.lineTo(t1.x, t1.y);
+                ctx.closePath();
+                ctx.fillStyle = j === 0 ? color.left : "rgba(0,0,0,0.06)";
+                if (j === 0) ctx.fill();
+                ctx.stroke();
+            }
+        }
+
+        function drawWoodenPallet(ctx, pBF, pBL, pBR) {
+            const pH = 18;
+            ctx.fillStyle = "#d97706";
+            ctx.strokeStyle = "#78350f";
+            ctx.lineWidth = 2;
+
+            ctx.beginPath();
+            ctx.moveTo(pBF.x, pBF.y);
+            ctx.lineTo(pBL.x, pBL.y);
+            ctx.lineTo(pBL.x, pBL.y + pH);
+            ctx.lineTo(pBF.x, pBF.y + pH);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(pBF.x, pBF.y);
+            ctx.lineTo(pBR.x, pBR.y);
+            ctx.lineTo(pBR.x, pBR.y + pH);
+            ctx.lineTo(pBF.x, pBF.y + pH);
+            ctx.closePath();
+            ctx.fillStyle = "#b45309";
+            ctx.fill();
+            ctx.stroke();
+        }
+
+        function drawDimensionCallouts(ctx, pBF, pBL, pBR, pTR, l, w, h) {
+            ctx.save();
+            ctx.strokeStyle = "#047857";
+            ctx.fillStyle = "#064e3b";
+            ctx.lineWidth = 1.8;
+            ctx.font = "800 13px system-ui, sans-serif";
+            ctx.textAlign = "center";
+
+            const off = 22;
+            ctx.beginPath();
+            ctx.moveTo(pBF.x, pBF.y + off);
+            ctx.lineTo(pBL.x, pBL.y + off);
+            ctx.stroke();
+            ctx.fillText("L : " + l + " cm", (pBF.x + pBL.x) / 2 - 14, (pBF.y + pBL.y) / 2 + off + 16);
+
+            ctx.beginPath();
+            ctx.moveTo(pBF.x, pBF.y + off);
+            ctx.lineTo(pBR.x, pBR.y + off);
+            ctx.stroke();
+            ctx.fillText("l : " + w + " cm", (pBF.x + pBR.x) / 2 + 16, (pBF.y + pBR.y) / 2 + off + 16);
+
+            ctx.beginPath();
+            ctx.moveTo(pBR.x + 20, pBR.y);
+            ctx.lineTo(pTR.x + 20, pTR.y);
+            ctx.stroke();
+            ctx.textAlign = "left";
+            ctx.fillText("H : " + h + " cm", pBR.x + 28, (pBR.y + pTR.y) / 2);
+
+            ctx.restore();
+        }
+
+        function downloadGeneratedCartonImage() {
+            drawCustomizedCartonOnCanvas();
+            if (!studioState.lastImageDataUrl) {
+                showToast("Impossible d'exporter l'image pour le moment.", "error");
+                return;
+            }
+            const link = document.createElement("a");
+            link.download = "GreenBox-" + (studioState.productId || "carton") + "-" + studioState.l + "x" + studioState.w + "x" + studioState.h + ".png";
+            link.href = studioState.lastImageDataUrl;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast("Image PNG téléchargée !", "success");
+        }
+
+        /* =====================================================================
+           GESTION DU PANIER (ARTICLES STANDARDS & PERSONNALISÉS)
+           ===================================================================== */
+        function addStandardProductToCart(productId) {
+            const product = CARTON_CATALOG.find(function (p) { return p.id === productId; });
+            if (!product) return;
+
+            const qty = sanitizeQty(draftQuantities[productId]);
+            const defaultColor = COLOR_PALETTE.find(function (c) { return c.id === product.defaultColorId; }) || COLOR_PALETTE[0];
+            const lineSignature = product.id + "|" + defaultColor.id + "|" + product.dimensions + "|GREEN BOX";
+
+            const existing = cartItems.find(function (item) { return item.lineId === lineSignature; });
+            if (existing) {
+                existing.qty += qty;
+            } else {
+                cartItems.push({
+                    lineId: lineSignature,
+                    productId: product.id,
+                    name: product.name,
+                    colorId: defaultColor.id,
+                    colorName: defaultColor.name,
+                    dimensions: product.dimensions,
+                    brandText: "GREEN BOX",
+                    unitPrice: product.price,
+                    qty: qty,
+                    isCustom: false,
+                    previewUrl: ""
+                });
+            }
+
+            saveCart();
+            updateCartView();
+            showToast(qty + " × " + product.name + " ajouté au panier.", "success");
+        }
+
+        function addCustomizedCartonToCart() {
+            const product = CARTON_CATALOG.find(function (p) { return p.id === studioState.productId; });
+            if (!product) return;
+
+            drawCustomizedCartonOnCanvas();
+
+            const activeColor = COLOR_PALETTE.find(function (c) { return c.id === studioState.colorId; }) || COLOR_PALETTE[0];
+            const dimsStr = studioState.l + " x " + studioState.w + " x " + studioState.h + " cm";
+            const brandStr = (studioState.brandText || "").trim() || "GREEN BOX";
+            const unitPrice = calculateCustomizedUnitPrice(product);
+            const qty = sanitizeQty(studioState.qty);
+
+            const lineSignature = product.id + "|" + activeColor.id + "|" + dimsStr + "|" + brandStr.toUpperCase();
+            const existing = cartItems.find(function (item) { return item.lineId === lineSignature; });
+
+            if (existing) {
+                existing.qty += qty;
+                existing.previewUrl = studioState.lastImageDataUrl;
+            } else {
+                cartItems.push({
+                    lineId: lineSignature,
+                    productId: product.id,
+                    name: product.name,
+                    colorId: activeColor.id,
+                    colorName: activeColor.name,
+                    dimensions: dimsStr,
+                    brandText: brandStr,
+                    unitPrice: unitPrice,
+                    qty: qty,
+                    isCustom: true,
+                    previewUrl: studioState.lastImageDataUrl
+                });
+            }
+
+            saveCart();
+            updateCartView();
+            closeCustomizerModal();
+            openCartDrawer();
+            showToast(qty + " × " + product.name + " (" + activeColor.name + ") ajouté au panier !", "success");
+        }
+
+        function updateCartLineQty(index, newVal) {
+            if (!cartItems[index]) return;
+            const parsed = parseInt(newVal, 10);
+            if (isNaN(parsed) || parsed < MIN_CARTON_QTY) {
+                showToast("Impossible de descendre sous le minimum de 5 unités.", "warning");
+                cartItems[index].qty = MIN_CARTON_QTY;
+            } else {
+                cartItems[index].qty = parsed;
+            }
+            saveCart();
+            updateCartView();
+        }
+
+        function removeCartLine(index) {
+            cartItems.splice(index, 1);
+            saveCart();
+            updateCartView();
+            showToast("Article retiré du panier.", "warning");
+        }
+
+        function updateCartView() {
+            const summary = getCartSummary();
+
+            const badgeEl = document.getElementById("cartBadgeCount");
+            const floatBar = document.getElementById("floatingCartBar");
+            const floatCount = document.getElementById("floatingCartCount");
+            const floatTotal = document.getElementById("floatingCartTotal");
+
+            if (badgeEl) badgeEl.textContent = summary.distinctCount;
+            if (floatCount) floatCount.textContent = summary.distinctCount;
+            if (floatTotal) floatTotal.textContent = formatFCFA(summary.totalAmount);
+
+            if (floatBar) {
+                if (summary.distinctCount > 0) {
+                    floatBar.classList.remove("hidden");
+                } else {
+                    floatBar.classList.add("hidden");
+                }
+            }
+
+            const itemsContainer = document.getElementById("cartItemsContainer");
+            const customerSection = document.getElementById("checkoutCustomerSection");
+            const footerSection = document.getElementById("cartFooterSection");
+            const totalUnitsEl = document.getElementById("cartTotalUnits");
+            const grandTotalEl = document.getElementById("cartGrandTotal");
+
+            if (!itemsContainer) return;
+
+            if (summary.items.length === 0) {
+                itemsContainer.innerHTML =
+                    '<div class="empty-catalog" style="padding: 36px 16px;">' +
+                        '<div class="empty-icon-circle">' +
+                            '<svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/></svg>' +
+                        '</div>' +
+                        '<h4 class="product-title" style="font-size: 16px;">Votre panier est vide</h4>' +
+                        '<p class="product-desc" style="margin-bottom: 14px;">Cliquez sur un modèle de carton pour choisir sa couleur, ses dimensions et l\'ajouter au panier.</p>' +
+                        '<button type="button" onclick="closeCartDrawer()" class="cart-open-btn">Voir les 8 gammes</button>' +
+                    '</div>';
+                if (customerSection) customerSection.classList.add("hidden");
+                if (footerSection) footerSection.classList.add("hidden");
+                return;
+            }
+
+            if (customerSection) customerSection.classList.remove("hidden");
+            if (footerSection) footerSection.classList.remove("hidden");
+            if (totalUnitsEl) totalUnitsEl.textContent = summary.totalUnits;
+            if (grandTotalEl) grandTotalEl.textContent = formatFCFA(summary.totalAmount);
+
+            itemsContainer.innerHTML = summary.items.map(function (entry, idx) {
+                const thumbHtml = entry.previewUrl
+                    ? '<img src="' + entry.previewUrl + '" alt="Aperçu carton" class="cart-item-thumb">'
+                    : '';
+
+                return (
+                    '<div class="cart-item-card">' +
+                        thumbHtml +
+                        '<div class="cart-item-info">' +
+                            '<div class="cart-item-name">' + entry.name + '</div>' +
+                            '<div class="cart-item-specs">' +
+                                '<span class="spec-tag">' + entry.colorName + '</span>' +
+                                '<span class="spec-tag">' + entry.dimensions + '</span>' +
+                                (entry.brandText ? '<span class="spec-tag">Marque : ' + entry.brandText + '</span>' : '') +
+                            '</div>' +
+                            '<div class="cart-item-meta">' + formatFCFA(entry.unitPrice) + ' / unité • Min : 5 unités</div>' +
+                            '<div class="cart-item-subtotal">Sous-total : ' + formatFCFA(entry.subtotal) + '</div>' +
+                        '</div>' +
+                        '<div class="cart-item-controls">' +
+                            '<div class="mini-stepper">' +
+                                '<button type="button" onclick="updateCartLineQty(' + idx + ', ' + (entry.qty - 1) + ')" aria-label="Moins">−</button>' +
+                                '<input type="number" value="' + entry.qty + '" min="5" onchange="updateCartLineQty(' + idx + ', this.value)" aria-label="Quantité panier">' +
+                                '<button type="button" onclick="updateCartLineQty(' + idx + ', ' + (entry.qty + 1) + ')" aria-label="Plus">+</button>' +
+                            '</div>' +
+                            '<button type="button" onclick="removeCartLine(' + idx + ')" class="remove-item-btn" title="Supprimer" aria-label="Supprimer l\'article">' +
+                                '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"/></svg>' +
+                            '</button>' +
+                        '</div>' +
+                    '</div>'
+                );
+            }).join("");
+        }
+
+        function openCartDrawer() {
+            const backdrop = document.getElementById("cartDrawerBackdrop");
+            const drawer = document.getElementById("cartDrawer");
+            if (backdrop) backdrop.classList.remove("hidden");
+            if (drawer) drawer.classList.add("open");
+        }
+
+        function closeCartDrawer() {
+            const backdrop = document.getElementById("cartDrawerBackdrop");
+            const drawer = document.getElementById("cartDrawer");
+            if (backdrop) backdrop.classList.add("hidden");
+            if (drawer) drawer.classList.remove("open");
+        }
+
+        function selectMobileOperator(op) {
+            selectedOperator = op === "om" ? "om" : "momo";
+
+            const momoBtn = document.getElementById("opBtnMomo");
+            const omBtn = document.getElementById("opBtnOm");
+            const noticeEl = document.getElementById("operatorMerchantNotice");
+            const selectEl = document.getElementById("custPaymentMethod");
+
+            if (momoBtn) momoBtn.className = "operator-btn" + (selectedOperator === "momo" ? " active-momo" : "");
+            if (omBtn) omBtn.className = "operator-btn" + (selectedOperator === "om" ? " active-om" : "");
+
+            if (selectEl) {
+                selectEl.value = selectedOperator === "momo" ? "MTN Mobile Money (MoMo)" : "Orange Money (OM)";
+            }
+
+            if (noticeEl) {
+                if (selectedOperator === "momo") {
+                    noticeEl.innerHTML = 'Effectuez votre transfert <strong>MTN MoMo (*126#)</strong> vers le numéro Green Box : <strong>+237 677 36 26 67</strong>, puis renseignez votre numéro ci-dessous pour générer votre reçu.';
+                } else {
+                    noticeEl.innerHTML = 'Effectuez votre transfert <strong>Orange Money (#150#)</strong> vers le numéro Green Box : <strong>+237 677 36 26 67</strong>, puis renseignez votre numéro ci-dessous pour générer votre reçu.';
+                }
+            }
+        }
+
+        function syncOperatorWithSelect() {
+            const selectEl = document.getElementById("custPaymentMethod");
+            if (!selectEl) return;
+            if (selectEl.value === "Orange Money (OM)") {
+                selectMobileOperator("om");
+            } else if (selectEl.value === "MTN Mobile Money (MoMo)") {
+                selectMobileOperator("momo");
+            }
+        }
+
+        function collectCustomerDetails() {
+            const nameEl = document.getElementById("custName");
+            const phoneEl = document.getElementById("custPhone");
+            const addressEl = document.getElementById("custAddress");
+            const methodEl = document.getElementById("custPaymentMethod");
+
+            const name = nameEl ? nameEl.value.trim() : "";
+            const phone = phoneEl ? phoneEl.value.trim() : "";
+            const address = addressEl ? addressEl.value.trim() : "";
+            const paymentMethod = methodEl ? methodEl.value : "Espèces à la livraison";
+
+            if (!name || !phone || !address) {
+                showToast("Veuillez remplir votre nom, votre téléphone et votre adresse de livraison.", "warning");
+                if (!name && nameEl) nameEl.focus();
+                else if (!phone && phoneEl) phoneEl.focus();
+                else if (!address && addressEl) addressEl.focus();
+                return null;
+            }
+
+            return {
+                name: name,
+                phone: phone,
+                address: address,
+                paymentMethod: paymentMethod
+            };
+        }
+
+        function checkoutViaWhatsApp() {
+            const summary = getCartSummary();
+            if (summary.items.length === 0) {
+                showToast("Votre panier est vide.", "warning");
+                return;
+            }
+
+            const customer = collectCustomerDetails();
+            if (!customer) return;
+
+            let msg = "🌿 *COMMANDE GREEN BOX SUR-MESURE* 🌿\n";
+            msg += "----------------------------------\n";
+            msg += "👤 *Client :* " + customer.name + "\n";
+            msg += "📞 *Téléphone :* " + customer.phone + "\n";
+            msg += "📍 *Livraison :* " + customer.address + "\n";
+            msg += "💳 *Mode de règlement :* " + customer.paymentMethod + "\n";
+            msg += "----------------------------------\n";
+            msg += "📦 *ARTICLES PERSONNALISÉS (Min. 5 unités) :*\n\n";
+
+            summary.items.forEach(function (entry, idx) {
+                msg += (idx + 1) + ". *" + entry.name + "*\n";
+                msg += "   🎨 Couleur : " + entry.colorName + " | 📐 Dim : " + entry.dimensions + "\n";
+                if (entry.brandText) {
+                    msg += "   🏷️ Marquage : " + entry.brandText + "\n";
+                }
+                msg += "   " + entry.qty + " pcs × " + formatFCFA(entry.unitPrice) + " = *" + formatFCFA(entry.subtotal) + "*\n\n";
+            });
+
+            msg += "----------------------------------\n";
+            msg += "📊 *Total cartons :* " + summary.totalUnits + " unités\n";
+            msg += "💰 *MONTANT TOTAL : " + formatFCFA(summary.totalAmount) + "*\n";
+            msg += "----------------------------------\n";
+            msg += "Bonjour Green Box, je souhaite finaliser cette commande.";
+
+            const url = "https://wa.me/" + WHATSAPP_ORDER_PHONE + "?text=" + encodeURIComponent(msg);
+            window.open(url, "_blank", "noopener,noreferrer");
+            showToast("Redirection vers WhatsApp (+237 677 36 26 67)...", "success");
+        }
+
+        function generateOfficialReceipt() {
+            const summary = getCartSummary();
+            if (summary.items.length === 0) {
+                showToast("Ajoutez des cartons au panier avant de générer un reçu.", "warning");
+                return;
+            }
+
+            const customer = collectCustomerDetails();
+            if (!customer) return;
+
+            const payerInput = document.getElementById("payerMobileNumber");
+            const txInput = document.getElementById("mobileTxId");
+            const payerPhone = (payerInput && payerInput.value.trim()) || customer.phone;
+
+            if (payerPhone.replace(/\D/g, "").length < 8) {
+                showToast("Veuillez saisir un numéro payeur MTN MoMo ou Orange Money valide.", "warning");
+                if (payerInput) payerInput.focus();
+                return;
+            }
+
+            const txId = (txInput && txInput.value.trim()) || ("AUTO-" + Math.floor(100000 + Math.random() * 900000));
+            const receiptCode = "GB-2026-" + Math.floor(1000 + Math.random() * 9000);
+            const nowStr = new Date().toLocaleString("fr-FR");
+            const operatorLabel = selectedOperator === "om" ? "Orange Money (OM - #150#)" : "MTN Mobile Money (MoMo - *126#)";
+
+            latestReceiptData = {
+                receiptCode: receiptCode,
+                dateStr: nowStr,
+                operatorLabel: operatorLabel,
+                payerPhone: payerPhone,
+                txId: txId,
+                customer: customer,
+                summary: summary
+            };
+
+            const formBox = document.getElementById("momoPaymentFormFields");
+            const receiptBox = document.getElementById("officialReceiptBox");
+            const refText = document.getElementById("receiptNumberText");
+            const metaBox = document.getElementById("receiptMetaBox");
+            const itemsBox = document.getElementById("receiptItemsBox");
+            const totalBox = document.getElementById("receiptTotalBox");
+
+            if (refText) refText.textContent = "Réf : " + receiptCode;
+
+            if (metaBox) {
+                metaBox.innerHTML =
+                    "<div><strong>Date :</strong> " + nowStr + "</div>" +
+                    "<div><strong>Opérateur :</strong> " + operatorLabel + "</div>" +
+                    "<div><strong>Bénéficiaire Green Box :</strong> +237 677 36 26 67</div>" +
+                    "<div><strong>Numéro payeur :</strong> " + payerPhone + "</div>" +
+                    "<div><strong>ID Transaction :</strong> " + txId + "</div>" +
+                    "<div><strong>Client &amp; Livraison :</strong> " + customer.name + " — " + customer.address + "</div>";
+            }
+
+            if (itemsBox) {
+                itemsBox.innerHTML = summary.items.map(function (entry) {
+                    return (
+                        '<div class="receipt-line">' +
+                            '<span>' + entry.name + ' [' + entry.colorName + ', ' + entry.dimensions + '] (×' + entry.qty + ')</span>' +
+                            '<strong>' + formatFCFA(entry.subtotal) + '</strong>' +
+                        '</div>'
+                    );
+                }).join("");
+            }
+
+            if (totalBox) {
+                totalBox.innerHTML =
+                    '<span>TOTAL PAYÉ (' + summary.totalUnits + ' cartons)</span>' +
+                    '<span>' + formatFCFA(summary.totalAmount) + '</span>';
+            }
+
+            if (formBox) formBox.classList.add("hidden");
+            if (receiptBox) receiptBox.classList.remove("hidden");
+
+            showToast("Reçu officiel " + receiptCode + " généré !", "success");
+        }
+
+        function buildPlainReceiptMessage() {
+            if (!latestReceiptData) return "";
+            const d = latestReceiptData;
+            let text = "🧾 *REÇU OFFICIEL GREEN BOX*\n";
+            text += "🔖 *Réf :* " + d.receiptCode + "\n";
+            text += "📅 *Date :* " + d.dateStr + "\n";
+            text += "💳 *Moyen :* " + d.operatorLabel + "\n";
+            text += "📱 *Payeur :* " + d.payerPhone + "\n";
+            text += "🔑 *ID Transaction :* " + d.txId + "\n";
+            text += "----------------------------------\n";
+            text += "👤 *Client :* " + d.customer.name + " (" + d.customer.phone + ")\n";
+            text += "📍 *Livraison :* " + d.customer.address + "\n";
+            text += "----------------------------------\n";
+            d.summary.items.forEach(function (entry, i) {
+                text += (i + 1) + ". " + entry.name + " (" + entry.colorName + ", " + entry.dimensions + ") — " + entry.qty + " pcs : " + formatFCFA(entry.subtotal) + "\n";
+            });
+            text += "----------------------------------\n";
+            text += "💰 *TOTAL RÉGLÉ : " + formatFCFA(d.summary.totalAmount) + "*\n";
+            text += "Merci de confirmer la réception de mon paiement.";
+            return text;
+        }
+
+        function sendReceiptToWhatsApp() {
+            const plain = buildPlainReceiptMessage();
+            if (!plain) {
+                showToast("Générez d'abord votre reçu.", "warning");
+                return;
+            }
+            const waUrl = "https://wa.me/" + WHATSAPP_ORDER_PHONE + "?text=" + encodeURIComponent(plain);
+            window.open(waUrl, "_blank", "noopener,noreferrer");
+            showToast("Ouverture de WhatsApp pour confirmation du paiement...", "success");
+        }
+
+        function copyReceiptText() {
+            const plain = buildPlainReceiptMessage();
+            if (!plain) {
+                showToast("Aucun reçu à copier.", "warning");
+                return;
+            }
+
+            try {
+                const ta = document.createElement("textarea");
+                ta.value = plain;
+                ta.setAttribute("readonly", "");
+                ta.style.position = "fixed";
+                ta.style.left = "-9999px";
+                document.body.appendChild(ta);
+                ta.select();
+                const copied = document.execCommand("copy");
+                document.body.removeChild(ta);
+
+                if (copied) {
+                    showToast("Reçu copié dans le presse-papiers !", "success");
+                } else {
+                    showToast("Impossible de copier automatiquement le reçu.", "warning");
+                }
+            } catch (err) {
+                console.error("Copy error:", err);
+                showToast("Erreur lors de la copie du reçu.", "error");
+            }
+        }
+
+        function resetReceiptForm() {
+            const formBox = document.getElementById("momoPaymentFormFields");
+            const receiptBox = document.getElementById("officialReceiptBox");
+            if (receiptBox) receiptBox.classList.add("hidden");
+            if (formBox) formBox.classList.remove("hidden");
+        }
+
+        function initGreenBoxApp() {
+            try {
+                loadCart();
+                selectMobileOperator("momo");
+                renderCategories();
+                renderCatalog();
+                updateCartView();
+            } catch (err) {
+                console.error("Initialization error:", err);
+                showToast("Erreur lors du chargement de la boutique.", "error");
+            }
+        }
+
+        window.addEventListener("DOMContentLoaded", initGreenBoxApp);
+    </script>
+</body>
+</html>
